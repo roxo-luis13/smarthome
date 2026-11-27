@@ -85,6 +85,23 @@ O script [`scripts/mover-docker.sh`](../scripts/mover-docker.sh):
 4. renomeia a pasta antiga para `/var/lib/docker.old`, religa o Docker e
    confere. **Se algo falhar, desfaz tudo sozinho.**
 
+**Feito à mão nesta placa (2026-11-27)** — equivalente ao script:
+
+```bash
+findmnt -no FSTYPE /home/arduino            # precisa dar ext4
+sudo systemctl stop docker.socket docker.service
+sudo mkdir -p /home/arduino/docker && sudo cp -a /var/lib/docker/. /home/arduino/docker/
+echo '{"data-root": "/home/arduino/docker", "log-driver": "json-file", "log-opts": {"max-size": "10m", "max-file": "2"}}' | sudo tee /etc/docker/daemon.json
+sudo mv /var/lib/docker /var/lib/docker.old && sudo systemctl start docker
+docker info 2>/dev/null | grep "Docker Root Dir"   # /home/arduino/docker
+```
+
+> ⚠️ Não cole blocos `<<EOF` com **tabulações** no terminal SSH: o Tab
+> vira autocompletar e o arquivo não é gravado. Use a versão de uma linha
+> acima (ou o script).
+
+Resultado: imagens do App Lab preservadas; `/home/arduino` com 14 GB livres.
+
 Depois de conferir que o App Lab continua abrindo os apps:
 
 ```bash

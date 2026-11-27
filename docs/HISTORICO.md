@@ -218,7 +218,8 @@ suporta a placa → continua Home Assistant Container.
 **Por quê:** a imagem do HA (~2 GB) e as atualizações não cabem em `/`.
 
 **Pendente:**
-- [ ] Rodar `scripts/mover-docker.sh` na placa e apagar `/var/lib/docker.old`.
+- [x] Dados do Docker movidos para `/home/arduino/docker` (feito à mão, mesmos passos do script; imagens do App Lab preservadas).
+- [ ] Apagar `/var/lib/docker.old` depois de testar o App Lab.
 - [ ] `setup.sh` + `docker compose up -d`; refazer integrações (Smart Life, LG, HACS).
 - [ ] Verificar IPv6 (provável desligar de novo).
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
