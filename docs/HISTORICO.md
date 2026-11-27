@@ -197,6 +197,32 @@ Echo Dot 3), quarto (luz, ventilador), cozinha (luz, Echo Dot 2), quintal
 - [ ] `git pull` no servidor + reiniciar o HA para carregar o package de irrigação.
 - [ ] Conferir nomes das entidades e criar as automações desejadas.
 
+## 2026-11-27 — Recomeço no Arduino UNO Q (VM aposentada)
+
+**Decisão:** a VM do VirtualBox deixou de ser usada. O servidor passa a ser um
+**Arduino UNO Q** (4 GB RAM, 32 GB eMMC, Debian aarch64). Avaliado juntos:
+**aproveitamos o repositório** (compose, scripts, configuração, automações e
+guias de integração valem iguais); só a preparação da máquina é nova
+([02b-arduino-uno-q.md](02b-arduino-uno-q.md)). Home Assistant OS não
+suporta a placa → continua Home Assistant Container.
+
+**Feito:**
+- Placa configurada no App Lab: nome `Roxosmarthome`, Wi-Fi, usuário `arduino`.
+- SSH pelo PowerShell funcionando (`192.168.0.126`, Wi-Fi).
+- Diagnóstico: Docker 26.1 + Compose 2.26 já instalados; `/` só com 2,4 GB
+  livres; `/home/arduino` com 17 GB livres.
+- Criado `scripts/mover-docker.sh` (copia os dados do Docker para
+  `/home/arduino/docker`, ajusta `daemon.json` mantendo o limite de logs,
+  desfaz sozinho se falhar).
+
+**Por quê:** a imagem do HA (~2 GB) e as atualizações não cabem em `/`.
+
+**Pendente:**
+- [ ] Rodar `scripts/mover-docker.sh` na placa e apagar `/var/lib/docker.old`.
+- [ ] `setup.sh` + `docker compose up -d`; refazer integrações (Smart Life, LG, HACS).
+- [ ] Verificar IPv6 (provável desligar de novo).
+- [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
+
 ## Modelo para próximas entradas
 
 ```

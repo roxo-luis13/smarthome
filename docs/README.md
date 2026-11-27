@@ -7,7 +7,8 @@ precisar refazer tudo do zero em outro lugar, siga os arquivos **na ordem**.
 |---|---|---|
 | 01 | [Visão geral](01-visao-geral.md) | Para entender as peças e a estrutura do repositório |
 | 02 | [Instalação](02-instalacao.md) | Instalar em uma máquina nova (Linux) |
-| 02a | [Windows (VirtualBox)](02a-windows-virtualbox.md) | Se a máquina for Windows: criar a VM Ubuntu antes do 02 |
+| 02a | [Windows (VirtualBox)](02a-windows-virtualbox.md) | (Aposentado em 2026-11) VM Ubuntu no Windows — referência histórica |
+| 02b | [Arduino UNO Q](02b-arduino-uno-q.md) | **Servidor atual**: preparar a placa, mover o Docker para a partição grande, instalar |
 | 03 | [Home Assistant](03-home-assistant.md) | Primeira configuração, app no celular, integrações |
 | 04 | [MQTT](04-mqtt.md) | Conectar o HA ao broker e a dispositivos MQTT |
 | 05 | [Aparelhos Wi-Fi / nuvem](05-aparelhos-wifi-nuvem.md) | Adicionar tomadas, lâmpadas, ar etc. (Smart Life/Tuya, eWeLink...) |
