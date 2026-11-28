@@ -226,7 +226,9 @@ suporta a placa → continua Home Assistant Container.
 - [x] Smart Life (Tuya) adicionada e testada.
 - [ ] LG ThinQ (token novo); TV LG via integração **LG webOS TV** (não vem pela ThinQ).
 - [x] HACS: **não instala mais** no HA 2026.11.3 — substituído pela integração
-      nativa **Marketplace**. Só é necessário para Xiaomi Home / Tuya Local (adiados).
+      nativa **Marketplace** (*Configurações → Marketplace*; resumo verificado da
+      documentação oficial em [03-home-assistant.md](03-home-assistant.md#7-marketplace-antigo-hacs)).
+      Só é necessário para Xiaomi Home / Tuya Local (adiados). Nada instalado ainda.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
 
 ## Modelo para próximas entradas

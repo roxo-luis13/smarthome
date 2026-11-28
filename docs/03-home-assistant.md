@@ -69,16 +69,40 @@ Só é necessária para aparelhos locais que usam MQTT (Shelly, Tasmota, ESPHome
 Para aparelhos pela nuvem (Smart Life etc.) não precisa. Passo a passo em
 [04-mqtt.md](04-mqtt.md#conectar-o-home-assistant-ao-mqtt).
 
-## 7. HACS (loja da comunidade) — opcional
+## 7. Marketplace (antigo HACS) — opcional
 
-O HACS instala integrações e cards criados pela comunidade (ex.: SonoffLAN).
+A partir do **Home Assistant 2026.11** o HACS foi substituído pelo
+**Marketplace**, que já vem no HA (confirmado nesta casa em 2026-11-28, HA
+2026.11.3: o instalador do HACS recusa com `HACS does not work on Home
+Assistant 2026.11 and newer`). Resumo da documentação oficial
+(<https://www.home-assistant.io/integrations/marketplace>):
 
-> ⚠️ **Home Assistant 2026.11 ou mais novo:** o instalador do HACS recusa com
-> `HACS does not work on Home Assistant 2026.11 and newer ... replaced by the
-> native Marketplace integration` (visto nesta casa em 2026-11-28, HA 2026.11.3).
-> Nessas versões use a integração nativa **Marketplace**
-> (<https://www.home-assistant.io/integrations/marketplace>) no lugar do HACS.
-> O comando abaixo só vale para versões anteriores.
+- **Onde:** *Configurações → Marketplace* (só administradores). Na primeira
+  vez é preciso aceitar um aviso.
+- **Cuidado:** é conteúdo da comunidade, sem teste ou suporte do projeto, e
+  pode acessar a casa e os dados. Confira autor, atividade recente e opiniões
+  antes de instalar.
+- **Instalar:** abrir o repositório → **Instalar** → conferir a versão →
+  **Instalar**. Se precisar reiniciar, aparece em *Configurações → Sistema →
+  Reparos*.
+- **Atenção:** uma integração da comunidade com o mesmo nome (domínio) de uma
+  nativa **substitui a nativa** e pode quebrar aparelhos já configurados.
+- **Atualizar:** cada item vira uma atualização em *Configurações →
+  Atualizações*; reinicie depois de atualizar uma integração. Para voltar
+  atrás, restaure um backup.
+- **Repositório que não está na lista:** *Marketplace → Adicionar do link* →
+  URL ou `dono/repo` (precisa ser público e ter `hacs.json`). Exige conectar o
+  GitHub (login por código, só acesso a informações públicas).
+- **Remover:** menu ⋮ → **Desinstalar** (antes, apague a configuração da
+  integração — isso apaga os aparelhos dela).
+- **Vindo do HACS:** a migração é automática e o HACS é removido; cards passam
+  de `/hacsfiles/` para `/local/community/`.
+- **Fonte de download:** manter **GitHub** (padrão); não usar os relays
+  chineses não oficiais.
+- **Pastas:** integrações em `custom_components/`, cards em
+  `www/community/`, temas em `themes/`, templates em `custom_templates/`.
+
+**Versões anteriores à 2026.11** (HACS):
 
 ```bash
 docker exec -it homeassistant bash -c "wget -O - https://get.hacs.xyz | bash -"
