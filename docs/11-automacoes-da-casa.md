@@ -169,7 +169,7 @@ mode: single
 ### A4. Interruptor livre vira o "botão boa noite"
 
 O canal 3 do interruptor (sem nada ligado) vira um botão. É uma sugestão —
-o canal pode ser usado em qualquer outra automação, trocando a ação. Aqui,: **qualquer
+o canal pode ser usado em qualquer outra automação, trocando a ação. Aqui, **qualquer
 toque** nele roda o script "Boa noite". (Crie o script S1 antes.)
 
 ```yaml
