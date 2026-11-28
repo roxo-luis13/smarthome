@@ -240,6 +240,12 @@ suporta a placa → continua Home Assistant Container.
       Validado com `check_config` (11 automações + 1 script, sem erros).
 - [x] Interruptor de 3 botões confirmado: canal 1 = luz sala, canal 2 = luz
       quintal, canal 3 = livre (será usado em alguma automação).
+- [x] 5 switches que ligam lâmpadas convertidos para luz (*Show as → Light*):
+      `light.living_room_channel_1_switch` (sala), `light.living_room_corredor_socket`
+      (corredor), `light.bedroom_luz_quarto_switch_1` (quarto),
+      `light.kitchen_cozinha_switch_1` (cozinha), `light.quintal_channel_2_switch`
+      (quintal). Originais ficam ocultos. Doc 11 atualizado e validado.
+- [ ] Renomear os nomes exibidos ("Channel 1 Switch" → "Luz sala" etc.) antes do painel 3D.
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
       adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).

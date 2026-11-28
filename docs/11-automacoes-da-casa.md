@@ -23,12 +23,12 @@ entidade → ⚙️ → campo **Entity ID**.
 
 | Aparelho | Entity ID | Situação |
 |---|---|---|
-| Luz sala | `switch.living_room_channel_1_switch` | ✅ canal 1 do interruptor de 3 botões |
-| Luz corredor | `switch.living_room_corredor_socket` | ✅ |
-| Luz quarto | `switch.bedroom_luz_quarto_switch_1` | ✅ |
-| Luz cozinha | `switch.kitchen_cozinha_switch_1` | ✅ |
-| Luz lavanderia | `light.quintal_luz_lavanderia` | ✅ (única `light.` da casa) |
-| Luz quintal | `switch.quintal_channel_2_switch` | ✅ canal 2 do interruptor de 3 botões |
+| Luz sala | `light.living_room_channel_1_switch` | ✅ canal 1 do interruptor de 3 botões (convertido para luz) |
+| Luz corredor | `light.living_room_corredor_socket` |✅ (convertido para luz) |
+| Luz quarto | `light.bedroom_luz_quarto_switch_1` |✅ (convertido para luz) |
+| Luz cozinha | `light.kitchen_cozinha_switch_1` |✅ (convertido para luz) |
+| Luz lavanderia | `light.quintal_luz_lavanderia` | ✅ (já era luz) |
+| Luz quintal | `light.quintal_channel_2_switch` | ✅ canal 2 do interruptor de 3 botões (convertido para luz) |
 | Ventilador sala | `switch.living_room_ventilador_sala_socket` | ✅ (tomada) |
 | Ventilador quarto | `switch.bedroom_ventilador_quarto_socket` | ✅ (tomada) |
 | Irrigação | `switch.irrigador_switch_1` | ✅ |
@@ -42,8 +42,13 @@ entidade → ⚙️ → campo **Entity ID**.
 Notas:
 
 - **Não existe `fan.`**: os ventiladores são tomadas (`switch.`).
-- Luzes misturam `switch.` e `light.`; por isso as listas usam
-  `homeassistant.turn_on/turn_off`, que serve para os dois.
+- **Todas as luzes são `light.`**: em 2026-11-28 os 5 switches que ligam
+  lâmpadas foram convertidos (*entidade → ⚙️ Settings → Show as → Light →
+  Update*). O HA cria uma entidade `light.` nova e oculta o `switch.`
+  original (que antes estava como *Outlet*). Para desfazer: voltar o
+  **Show as** para *Switch/Outlet* na entidade oculta.
+- Onde uma lista mistura luzes e tomadas (script Boa noite), usa-se
+  `homeassistant.turn_off`, que serve para os dois.
 - **TV:** a entidade vem da **Alexa embutida na TV**, não do controle da TV.
   Provavelmente **não informa se a TV está ligada nem consegue desligá-la**.
   As partes com TV (S1 e A7) estão marcadas como "testar". Para controle de
@@ -75,13 +80,13 @@ actions:
           - condition: trigger
             id: ligar
         sequence:
-          - action: switch.turn_on
+          - action: light.turn_on
             target:
-              entity_id: switch.quintal_channel_2_switch
+              entity_id: light.quintal_channel_2_switch
     default:
-      - action: switch.turn_off
+      - action: light.turn_off
         target:
-          entity_id: switch.quintal_channel_2_switch
+          entity_id: light.quintal_channel_2_switch
 mode: single
 ```
 
@@ -94,11 +99,11 @@ triggers:
   - trigger: state
     entity_id:
       - light.quintal_luz_lavanderia
-      - switch.living_room_corredor_socket
+      - light.living_room_corredor_socket
     to: "on"
     for: "00:15:00"
 actions:
-  - action: homeassistant.turn_off
+  - action: light.turn_off
     target:
       entity_id: "{{ trigger.entity_id }}"
 mode: parallel
@@ -114,12 +119,12 @@ triggers:
     at: "08:00:00"
 conditions:
   - condition: state
-    entity_id: switch.quintal_channel_2_switch
+    entity_id: light.quintal_channel_2_switch
     state: "on"
 actions:
-  - action: switch.turn_off
+  - action: light.turn_off
     target:
-      entity_id: switch.quintal_channel_2_switch
+      entity_id: light.quintal_channel_2_switch
 mode: single
 ```
 
@@ -140,12 +145,12 @@ sequence:
   - action: homeassistant.turn_off
     target:
       entity_id:
-        - switch.living_room_channel_1_switch
-        - switch.living_room_corredor_socket
-        - switch.kitchen_cozinha_switch_1
+        - light.living_room_channel_1_switch
+        - light.living_room_corredor_socket
+        - light.kitchen_cozinha_switch_1
         - light.quintal_luz_lavanderia
-        - switch.quintal_channel_2_switch
-        - switch.bedroom_luz_quarto_switch_1
+        - light.quintal_channel_2_switch
+        - light.bedroom_luz_quarto_switch_1
         - switch.living_room_ventilador_sala_socket
   - action: media_player.turn_off
     target:
@@ -213,9 +218,9 @@ actions:
   - action: switch.turn_off
     target:
       entity_id: switch.bedroom_ventilador_quarto_socket
-  - action: switch.turn_on
+  - action: light.turn_on
     target:
-      entity_id: switch.kitchen_cozinha_switch_1
+      entity_id: light.kitchen_cozinha_switch_1
   - action: notify.send_message
     target:
       entity_id: notify.kitchen_echo_dot_cozinha_announce
@@ -265,11 +270,11 @@ conditions:
   - condition: sun
     after: sunset
 actions:
-  - action: switch.turn_off
+  - action: light.turn_off
     target:
       entity_id:
-        - switch.living_room_corredor_socket
-        - switch.kitchen_cozinha_switch_1
+        - light.living_room_corredor_socket
+        - light.kitchen_cozinha_switch_1
 mode: single
 ```
 
@@ -359,7 +364,7 @@ triggers:
   - trigger: state
     entity_id:
       - switch.irrigador_switch_1
-      - switch.quintal_channel_2_switch
+      - light.quintal_channel_2_switch
     to: "unavailable"
     for: "00:30:00"
 actions:
@@ -389,19 +394,19 @@ conditions:
 actions:
   - delay:
       minutes: "{{ range(5, 40) | random }}"
-  - action: switch.turn_on
+  - action: light.turn_on
     target:
       entity_id:
-        - switch.living_room_channel_1_switch
-        - switch.quintal_channel_2_switch
+        - light.living_room_channel_1_switch
+        - light.quintal_channel_2_switch
   - delay:
       hours: 3
       minutes: "{{ range(0, 50) | random }}"
-  - action: switch.turn_off
+  - action: light.turn_off
     target:
       entity_id:
-        - switch.living_room_channel_1_switch
-        - switch.quintal_channel_2_switch
+        - light.living_room_channel_1_switch
+        - light.quintal_channel_2_switch
 mode: single
 ```
 
