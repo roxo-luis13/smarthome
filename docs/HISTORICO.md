@@ -229,6 +229,10 @@ suporta a placa → continua Home Assistant Container.
       nativa **Marketplace** (*Configurações → Marketplace*; resumo verificado da
       documentação oficial em [03-home-assistant.md](03-home-assistant.md#7-marketplace-antigo-hacs)).
       Só é necessário para Xiaomi Home / Tuya Local (adiados). Nada instalado ainda.
+- [x] Alexa Devices adicionada: Echo Dot sala (área Sala) e Echo da cozinha aparecem.
+      Dica: em `notify.send_message`, escolha a **entidade** (`..._announce` ou
+      `..._speak`), não o aparelho inteiro — senão a mensagem vai para as duas.
+- [ ] Anotar os `entity_id` dos Echo e ajustar as automações do doc 11.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
 
 ## Modelo para próximas entradas
