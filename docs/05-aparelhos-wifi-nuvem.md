@@ -207,6 +207,13 @@ nuvem só é usada uma vez, no cadastro, para buscar a "chave local" de cada apa
 
 ### Passo 1 — Instalar o HACS (uma vez)
 
+> ⚠️ **Home Assistant 2026.11 ou mais novo:** o instalador do HACS recusa com
+> `HACS does not work on Home Assistant 2026.11 and newer ... replaced by the
+> native Marketplace integration` (visto nesta casa em 2026-11-28, HA 2026.11.3).
+> Nessas versões use a integração nativa **Marketplace**
+> (<https://www.home-assistant.io/integrations/marketplace>) no lugar do HACS.
+> O comando abaixo só vale para versões anteriores.
+
 Via `ssh roxo@192.168.0.130`:
 
 ```bash

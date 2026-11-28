@@ -73,6 +73,13 @@ Para aparelhos pela nuvem (Smart Life etc.) não precisa. Passo a passo em
 
 O HACS instala integrações e cards criados pela comunidade (ex.: SonoffLAN).
 
+> ⚠️ **Home Assistant 2026.11 ou mais novo:** o instalador do HACS recusa com
+> `HACS does not work on Home Assistant 2026.11 and newer ... replaced by the
+> native Marketplace integration` (visto nesta casa em 2026-11-28, HA 2026.11.3).
+> Nessas versões use a integração nativa **Marketplace**
+> (<https://www.home-assistant.io/integrations/marketplace>) no lugar do HACS.
+> O comando abaixo só vale para versões anteriores.
+
 ```bash
 docker exec -it homeassistant bash -c "wget -O - https://get.hacs.xyz | bash -"
 docker compose restart homeassistant

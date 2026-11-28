@@ -223,6 +223,10 @@ suporta a placa → continua Home Assistant Container.
 - [ ] `setup.sh` + `docker compose up -d`; refazer integrações (Smart Life, LG, HACS).
 - [x] IPv6 testado na placa (2026-11-28): IPv4 e IPv6 respondem rápido (301 em ~0,2 s) → **não** foi preciso desligar o IPv6. Se Smart Life/HACS ficarem lentos, refazer o teste do doc 10.
 - [x] Home Assistant e Mosquitto rodando (`docker compose up -d`); usuário do HA criado.
+- [x] Smart Life (Tuya) adicionada e testada.
+- [ ] LG ThinQ (token novo); TV LG via integração **LG webOS TV** (não vem pela ThinQ).
+- [x] HACS: **não instala mais** no HA 2026.11.3 — substituído pela integração
+      nativa **Marketplace**. Só é necessário para Xiaomi Home / Tuya Local (adiados).
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
 
 ## Modelo para próximas entradas
