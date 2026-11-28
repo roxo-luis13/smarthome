@@ -240,8 +240,14 @@ mode: single
 uma frase fixa, o **Gemini** escreve um bom-dia com a previsão do dia, luzes
 esquecidas acesas e a irrigação; o Echo da cozinha fala.
 
-Pré-requisito: integração do Gemini configurada (ver
-[05-aparelhos-wifi-nuvem.md](05-aparelhos-wifi-nuvem.md#gemini-ia-do-google)).
+Pré-requisitos:
+
+- Integração do Gemini configurada (ver
+  [05-aparelhos-wifi-nuvem.md](05-aparelhos-wifi-nuvem.md#gemini-ia-do-google)).
+- *(Opcional)* Google Agenda pela integração **Remote Calendar** (ver
+  [05-aparelhos-wifi-nuvem.md](05-aparelhos-wifi-nuvem.md#google-agenda-só-leitura)).
+  O YAML usa `calendar.google`; confira o ID real. Sem a agenda, o bom-dia
+  funciona igual, só não fala dos compromissos.
 
 > ⚠️ **Confira antes de colar:** a integração **Google Gemini** cria a
 > entidade "Google AI Task" (conferido no código do HA 2026.11.3), então o ID
@@ -280,16 +286,26 @@ actions:
       type: daily
     response_variable: previsao
     continue_on_error: true
+  - action: calendar.get_events
+    target:
+      entity_id: calendar.google
+    data:
+      duration:
+        hours: 18
+    response_variable: agenda
+    continue_on_error: true
   - action: ai_task.generate_data
     data:
       entity_id: ai_task.google_ai_task
       task_name: "Bom dia"
       instructions: >-
         Você é a assistente da casa. Escreva um bom-dia em português do Brasil
-        para ser FALADO por uma Alexa: no máximo 3 frases curtas e 250
-        caracteres, tom simpático, sem emojis, sem markdown, números inteiros.
-        Fale da temperatura agora e da previsão de hoje (máxima, mínima e se
-        vai chover). Se houver luzes acesas, avise quais. Se a irrigação
+        para ser FALADO por uma Alexa: no máximo 4 frases curtas e 350
+        caracteres, tom simpático, sem emojis, sem markdown, números inteiros,
+        horários falados como "às 14h30". Fale da temperatura agora e da
+        previsão de hoje (máxima, mínima e se vai chover). Lembre os
+        compromissos de hoje da agenda (até 3, com horário; se não houver,
+        não fale da agenda). Se houver luzes acesas, avise quais. Se a irrigação
         automática estiver ligada, diga o horário dela; se a previsão indicar
         chuva, sugira desligá-la hoje. Não invente nada além destes dados.
 
@@ -299,6 +315,12 @@ actions:
         {% if previsao is defined and previsao['weather.home'] is defined
               and previsao['weather.home'].forecast %}
         {{ previsao['weather.home'].forecast[0] | tojson }}
+        {% else %}indisponível{% endif %}
+        Agenda de hoje:
+        {% if agenda is defined and agenda['calendar.google'] is defined %}
+        {% for e in agenda['calendar.google'].events %}
+        - {{ e.start }}: {{ e.summary }}
+        {% else %}nenhum compromisso{% endfor %}
         {% else %}indisponível{% endif %}
         Luzes acesas:
         {{ states.light | selectattr('state', 'eq', 'on')

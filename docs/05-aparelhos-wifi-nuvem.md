@@ -155,6 +155,28 @@ HA → Gemini → texto → Echo. Para conversar por voz com o Gemini, use o
 Cuidados: o plano gratuito tem limite de uso e o Google pode usar os dados
 enviados para melhorar os modelos; a IA pode errar.
 
+### Google Agenda (só leitura)
+
+Usado no Bom dia inteligente (A12) para lembrar os compromissos do dia.
+Caminho simples, sem Google Cloud: integração **Remote Calendar** com o
+endereço secreto iCal da agenda (conferido no HA 2026.11.3).
+
+1. **No Google Agenda (computador):** <https://calendar.google.com> → ⚙️ →
+   **Configurações** → na esquerda, em *Configurações das minhas agendas*,
+   clique na sua agenda → role até **Integrar agenda** → copie o
+   **Endereço secreto no formato iCal** (termina em `basic.ics`).
+   ⚠️ Quem tiver esse link vê seus eventos: trate como senha, não cole em
+   chats. Se vazar, use **Redefinir** na mesma tela.
+2. **No HA:** *Settings → Devices & services → + Add integration* →
+   **Remote Calendar** → **Calendar name**: `Google` → **Calendar URL**: cole
+   o link → **Submit**.
+3. Confira o Entity ID em *Entities* (busque `calendar.`) — esperado
+   `calendar.google`.
+
+Alternativa: integração oficial **Google Calendar** (precisa criar projeto
+e credenciais OAuth "Web application" no Google Cloud). Só vale a pena para
+**criar** eventos pelo HA.
+
 ### Ordem recomendada para começar
 
 1. **Smart Life** (a mais simples, só QR code).

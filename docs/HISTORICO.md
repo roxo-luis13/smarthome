@@ -249,6 +249,8 @@ suporta a placa → continua Home Assistant Container.
 - [x] `weather.home` estava "Unavailable": resolvido com **Reload** da integração Met.no (doc 10). A5 agora fala sem temperatura se a previsão faltar.
 - [ ] Gemini: configurar integração (doc 05) e criar o **Bom dia inteligente**
       (A12 do doc 11, substitui a A5). Conferir o Entity ID `ai_task.` real.
+- [ ] (Opcional) Google Agenda via **Remote Calendar** (endereço secreto iCal) para o
+      bom-dia lembrar os compromissos; conferir o ID `calendar.google`.
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
       adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
