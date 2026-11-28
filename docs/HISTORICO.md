@@ -238,8 +238,8 @@ suporta a placa → continua Home Assistant Container.
       doc 11: ventiladores são `switch.` (não há `fan.`), só a lavanderia é
       `light.`, previsão `weather.home`, grupo Alexa `notify.todo_lugar_announce`.
       Validado com `check_config` (11 automações + 1 script, sem erros).
-- [ ] Confirmar os 3 canais do interruptor de 3 botões (luz sala, luz quintal,
-      interruptor livre) — marcados `CONFIRMAR` no doc 11.
+- [x] Interruptor de 3 botões confirmado: canal 1 = luz sala, canal 2 = luz
+      quintal, canal 3 = livre (será usado em alguma automação).
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
       adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).

@@ -16,10 +16,6 @@ nova automação → ⋮ → Editar em YAML*.)
 
 Depois de salvar, tudo pode ser ajustado pelo editor visual.
 
-> ⚠️ **Antes de colar:** procure `CONFIRMAR` no YAML. São os três canais do
-> interruptor de 3 botões ainda não identificados (ver tabela). Troque pelo ID
-> certo — sem isso a automação salva, mas não funciona.
-
 ## 0. Nomes dos aparelhos (Entity IDs)
 
 Para conferir: *Settings → Devices & services → Entities* → clique na
@@ -27,16 +23,16 @@ entidade → ⚙️ → campo **Entity ID**.
 
 | Aparelho | Entity ID | Situação |
 |---|---|---|
-| Luz sala | `switch.CONFIRMAR_luz_sala` | ❓ provável `switch.living_room_channel_1_switch` |
+| Luz sala | `switch.living_room_channel_1_switch` | ✅ canal 1 do interruptor de 3 botões |
 | Luz corredor | `switch.living_room_corredor_socket` | ✅ |
 | Luz quarto | `switch.bedroom_luz_quarto_switch_1` | ✅ |
 | Luz cozinha | `switch.kitchen_cozinha_switch_1` | ✅ |
 | Luz lavanderia | `light.quintal_luz_lavanderia` | ✅ (única `light.` da casa) |
-| Luz quintal | `switch.CONFIRMAR_luz_quintal` | ❓ provável `switch.quintal_channel_2_switch` |
+| Luz quintal | `switch.quintal_channel_2_switch` | ✅ canal 2 do interruptor de 3 botões |
 | Ventilador sala | `switch.living_room_ventilador_sala_socket` | ✅ (tomada) |
 | Ventilador quarto | `switch.bedroom_ventilador_quarto_socket` | ✅ (tomada) |
 | Irrigação | `switch.irrigador_switch_1` | ✅ |
-| Interruptor livre | `switch.CONFIRMAR_interruptor_livre` | ❓ provável `switch.interruptor_sala_channel_3_switch` |
+| Interruptor livre | `switch.interruptor_sala_channel_3_switch` | ✅ canal 3 (sem carga; livre para automações) |
 | TV (Alexa da TV) | `media_player.living_room_luis_s_lg_webos_2023_tv` | ⚠️ vem da Alexa Devices — ver nota |
 | Echo Dot sala | `notify.living_room_echo_dot_sala_announce` | ✅ |
 | Echo Dot cozinha | `notify.kitchen_echo_dot_cozinha_announce` | ✅ |
@@ -81,11 +77,11 @@ actions:
         sequence:
           - action: switch.turn_on
             target:
-              entity_id: switch.CONFIRMAR_luz_quintal
+              entity_id: switch.quintal_channel_2_switch
     default:
       - action: switch.turn_off
         target:
-          entity_id: switch.CONFIRMAR_luz_quintal
+          entity_id: switch.quintal_channel_2_switch
 mode: single
 ```
 
@@ -118,12 +114,12 @@ triggers:
     at: "08:00:00"
 conditions:
   - condition: state
-    entity_id: switch.CONFIRMAR_luz_quintal
+    entity_id: switch.quintal_channel_2_switch
     state: "on"
 actions:
   - action: switch.turn_off
     target:
-      entity_id: switch.CONFIRMAR_luz_quintal
+      entity_id: switch.quintal_channel_2_switch
 mode: single
 ```
 
@@ -144,11 +140,11 @@ sequence:
   - action: homeassistant.turn_off
     target:
       entity_id:
-        - switch.CONFIRMAR_luz_sala
+        - switch.living_room_channel_1_switch
         - switch.living_room_corredor_socket
         - switch.kitchen_cozinha_switch_1
         - light.quintal_luz_lavanderia
-        - switch.CONFIRMAR_luz_quintal
+        - switch.quintal_channel_2_switch
         - switch.bedroom_luz_quarto_switch_1
         - switch.living_room_ventilador_sala_socket
   - action: media_player.turn_off
@@ -172,7 +168,8 @@ mode: single
 
 ### A4. Interruptor livre vira o "botão boa noite"
 
-O botão do interruptor que não tem nada ligado vira um botão: **qualquer
+O canal 3 do interruptor (sem nada ligado) vira um botão. É uma sugestão —
+o canal pode ser usado em qualquer outra automação, trocando a ação. Aqui,: **qualquer
 toque** nele roda o script "Boa noite". (Crie o script S1 antes.)
 
 ```yaml
@@ -180,7 +177,7 @@ alias: "Sala - Interruptor livre roda Boa noite"
 description: "Qualquer mudança no interruptor livre dispara o script Boa noite."
 triggers:
   - trigger: state
-    entity_id: switch.CONFIRMAR_interruptor_livre
+    entity_id: switch.interruptor_sala_channel_3_switch
     not_from:
       - unavailable
       - unknown
@@ -362,7 +359,7 @@ triggers:
   - trigger: state
     entity_id:
       - switch.irrigador_switch_1
-      - switch.CONFIRMAR_luz_quintal
+      - switch.quintal_channel_2_switch
     to: "unavailable"
     for: "00:30:00"
 actions:
@@ -395,16 +392,16 @@ actions:
   - action: switch.turn_on
     target:
       entity_id:
-        - switch.CONFIRMAR_luz_sala
-        - switch.CONFIRMAR_luz_quintal
+        - switch.living_room_channel_1_switch
+        - switch.quintal_channel_2_switch
   - delay:
       hours: 3
       minutes: "{{ range(0, 50) | random }}"
   - action: switch.turn_off
     target:
       entity_id:
-        - switch.CONFIRMAR_luz_sala
-        - switch.CONFIRMAR_luz_quintal
+        - switch.living_room_channel_1_switch
+        - switch.quintal_channel_2_switch
 mode: single
 ```
 
@@ -425,15 +422,15 @@ mode: single
 
 Registrar aqui quais automações foram criadas e ajustes feitos:
 
-- [ ] A1 Quintal pôr do sol / 23h *(precisa do ID da luz quintal)*
+- [ ] A1 Quintal pôr do sol / 23h
 - [ ] A2 Lavanderia/corredor esquecidas
-- [ ] A3 Quintal acesa de dia *(precisa do ID da luz quintal)*
-- [ ] S1 Script Boa noite *(precisa dos IDs da luz sala e quintal)*
-- [ ] A4 Interruptor livre → Boa noite *(precisa do ID do interruptor livre)*
+- [ ] A3 Quintal acesa de dia
+- [ ] S1 Script Boa noite
+- [ ] A4 Interruptor livre → Boa noite
 - [ ] A5 Bom dia
 - [ ] A6 Ventilador quarto às 5h
 - [ ] A7 Modo cinema *(testar a entidade da TV)*
 - [ ] A8 Irrigação programada
 - [ ] A9 Irrigação limite 60 min
-- [ ] A10 Aparelho offline *(precisa do ID da luz quintal)*
-- [ ] A11 Modo férias *(precisa dos IDs da luz sala e quintal)*
+- [ ] A10 Aparelho offline
+- [ ] A11 Modo férias
