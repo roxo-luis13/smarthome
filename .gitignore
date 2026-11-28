@@ -11,7 +11,8 @@ homeassistant/deps/
 homeassistant/tts/
 homeassistant/blueprints/
 homeassistant/custom_components/
-homeassistant/www/
+homeassistant/www/*
+!homeassistant/www/casa3d/
 homeassistant/image/
 homeassistant/*.db
 homeassistant/*.db-*

@@ -255,6 +255,12 @@ suporta a placa → continua Home Assistant Container.
       achou). Voltou ao Wi-Fi (`192.168.0.126`). Investigar o adaptador/energia do hub.
 - [x] Após reiniciar, integrações em "Failed setup": resolvido com
       `docker compose restart homeassistant` (doc 10). Se repetir, fazer o Docker esperar a rede.
+- [ ] Painel **Casa 3D** (doc 12): planta 3D gerada a partir do mapa do robô
+      Xiaomi (`tools/casa3d/gerar.py` → `homeassistant/www/casa3d/`), card
+      Picture elements. Falta: `git pull` + restart na placa e criar o painel.
+      "Room3" do mapa assumido como quintal.
+- [ ] Luz da sala ligou sozinha (28/11 12:45): Activity mostra "Other" → veio de
+      fora do HA (interruptor, Smart Life, Alexa). Conferir rotinas/agendamentos.
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
       adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
