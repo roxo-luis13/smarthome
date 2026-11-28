@@ -50,10 +50,10 @@ no Brasil:
 | Seus aparelhos | Integração | Observação |
 |---|---|---|
 | Tomadas/lâmpadas "Smart Life" / "Tuya" / muitas marcas genéricas | **Tuya** | Faça login com a conta do app Smart Life (QR code). Passo a passo em [05](05-aparelhos-wifi-nuvem.md#tuya--smart-life-mais-comum). |
-| Sonoff com app eWeLink | **SonoffLAN** (via HACS) | Login da conta eWeLink. |
+| Sonoff com app eWeLink | **SonoffLAN** (via Marketplace; antes HACS) | Login da conta eWeLink. |
 | Philips Hue | **Philips Hue** | Descoberta automática; aperte o botão da bridge. |
 | Google Home / Chromecast | **Google Cast** | Descoberta automática. |
-| Alexa (controlar a casa por voz) | **Alexa Media Player** (HACS) ou Home Assistant Cloud | |
+| Alexa (controlar a casa por voz) | **Alexa Media Player** (Marketplace; antes HACS) ou a nativa **Alexa Devices** ou Home Assistant Cloud | |
 | Smart TV Samsung / LG | **Samsung Smart TV** / **LG webOS** | Aceite o pedido na TV. |
 | Ar-condicionado com Wi-Fi | Depende da marca (LG ThinQ, SmartThings, Midea...) | |
 | Shelly | **Shelly** | Local, sem nuvem. |
