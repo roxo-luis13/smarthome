@@ -232,7 +232,8 @@ suporta a placa → continua Home Assistant Container.
 - [x] Alexa Devices adicionada: Echo Dot sala (área Sala) e Echo da cozinha aparecem.
       Dica: em `notify.send_message`, escolha a **entidade** (`..._announce` ou
       `..._speak`), não o aparelho inteiro — senão a mensagem vai para as duas.
-- [ ] Anotar os `entity_id` dos Echo e ajustar as automações do doc 11.
+- [x] `entity_id` dos Echo: `notify.living_room_echo_dot_sala_announce` e
+      `notify.kitchen_echo_dot_cozinha_announce` (doc 11 atualizado). HA está em inglês.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
 
 ## Modelo para próximas entradas

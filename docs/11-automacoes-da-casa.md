@@ -8,12 +8,20 @@ crie pela interface e cole.
 - **Script:** *Configurações → Automações e cenas → aba Scripts → + Adicionar
   script → Criar novo script → ⋮ → Editar em YAML* → cole → **Salvar**.
 
+Com o HA em **inglês** (como nesta casa):
+
+- **Automação:** *Settings → Automations & scenes → + Create automation →
+  Create new automation → ⋮ → Edit in YAML* → apague o conteúdo, cole → **Save**.
+- **Script:** *Settings → Automations & scenes → aba Scripts → + Add script →
+  Create new script → ⋮ → Edit in YAML* → cole → **Save**.
+
 Depois de salvar, tudo pode ser ajustado pelo editor visual.
 
 ## 0. Antes: confira os nomes dos seus aparelhos
 
 Os exemplos usam os nomes abaixo. Veja os reais em *Configurações →
-Entidades* (busque pelo nome) e **troque no YAML antes de salvar** — ou
+Entidades* (em inglês: *Settings → Devices & services → Entities*; clique na
+entidade → ⚙️ → campo **Entity ID**) (busque pelo nome) e **troque no YAML antes de salvar** — ou
 renomeie a entidade no HA para ficar igual (clique na entidade → ⚙️ →
 *ID da entidade*).
 
@@ -30,8 +38,9 @@ renomeie a entidade no HA para ficar igual (clique na entidade → ⚙️ →
 | TV sala | `media_player.tv_sala` | depende da integração da TV |
 | Irrigação | `switch.irrigacao` | |
 | Interruptor livre | `switch.interruptor_livre` | usado como "botão boa noite" |
-| Echo Dot 3 (sala) | `notify.echo_sala_announce` | criado pela integração Alexa Devices |
-| Echo Dot 2 (cozinha) | `notify.echo_cozinha_announce` | idem |
+| Echo Dot 3 (sala) | `notify.living_room_echo_dot_sala_announce` | ✅ conferido (Alexa Devices) |
+| Echo Dot 2 (cozinha) | `notify.kitchen_echo_dot_cozinha_announce` | ✅ conferido (Alexa Devices) |
+| Grupo Alexa "Todo lugar" | *(a conferir)* | anúncio em todos os Echo de uma vez; a TV LG também tem Alexa |
 | Previsão do tempo | `weather.forecast_casa` | criada no onboarding (pode ser `weather.forecast_home`) |
 
 Dica: uma luz que aparece como `switch.luz_x` funciona igual; troque
@@ -144,7 +153,7 @@ sequence:
       entity_id: input_boolean.modo_dormir
   - action: notify.send_message
     target:
-      entity_id: notify.echo_sala_announce
+      entity_id: notify.living_room_echo_dot_sala_announce
     data:
       message: "Boa noite! A casa está apagada."
     continue_on_error: true
@@ -202,7 +211,7 @@ actions:
       entity_id: light.luz_cozinha
   - action: notify.send_message
     target:
-      entity_id: notify.echo_cozinha_announce
+      entity_id: notify.kitchen_echo_dot_cozinha_announce
     data:
       message: >-
         Bom dia! Agora está fazendo
@@ -315,7 +324,7 @@ actions:
       entity_id: switch.irrigacao
   - action: notify.send_message
     target:
-      entity_id: notify.echo_cozinha_announce
+      entity_id: notify.kitchen_echo_dot_cozinha_announce
     data:
       message: "Atenção: a irrigação ficou ligada uma hora e foi desligada."
     continue_on_error: true
@@ -341,7 +350,7 @@ triggers:
 actions:
   - action: notify.send_message
     target:
-      entity_id: notify.echo_sala_announce
+      entity_id: notify.living_room_echo_dot_sala_announce
     data:
       message: "{{ state_attr(trigger.entity_id, 'friendly_name') }} está offline."
     continue_on_error: true
