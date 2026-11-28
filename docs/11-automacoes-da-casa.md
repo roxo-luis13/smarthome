@@ -1,50 +1,61 @@
 # 11 — Automações desta casa (prontas para colar)
 
-Automações pensadas para os aparelhos desta casa. Cada uma está em YAML pronto:
-crie pela interface e cole.
+Automações pensadas para os aparelhos desta casa, já com os **Entity IDs
+reais** (lidos em 2026-11-28 no HA do Arduino UNO Q). Cada uma está em YAML
+pronto: crie pela interface e cole.
 
-- **Automação:** *Configurações → Automações e cenas → + Criar automação →
-  Criar nova automação → ⋮ → Editar em YAML* → apague o conteúdo, cole → **Salvar**.
-- **Script:** *Configurações → Automações e cenas → aba Scripts → + Adicionar
-  script → Criar novo script → ⋮ → Editar em YAML* → cole → **Salvar**.
-
-Com o HA em **inglês** (como nesta casa):
+O HA desta casa está em **inglês**:
 
 - **Automação:** *Settings → Automations & scenes → + Create automation →
   Create new automation → ⋮ → Edit in YAML* → apague o conteúdo, cole → **Save**.
 - **Script:** *Settings → Automations & scenes → aba Scripts → + Add script →
   Create new script → ⋮ → Edit in YAML* → cole → **Save**.
 
+(Em português: *Configurações → Automações e cenas → + Criar automação → Criar
+nova automação → ⋮ → Editar em YAML*.)
+
 Depois de salvar, tudo pode ser ajustado pelo editor visual.
 
-## 0. Antes: confira os nomes dos seus aparelhos
+> ⚠️ **Antes de colar:** procure `CONFIRMAR` no YAML. São os três canais do
+> interruptor de 3 botões ainda não identificados (ver tabela). Troque pelo ID
+> certo — sem isso a automação salva, mas não funciona.
 
-Os exemplos usam os nomes abaixo. Veja os reais em *Configurações →
-Entidades* (em inglês: *Settings → Devices & services → Entities*; clique na
-entidade → ⚙️ → campo **Entity ID**) (busque pelo nome) e **troque no YAML antes de salvar** — ou
-renomeie a entidade no HA para ficar igual (clique na entidade → ⚙️ →
-*ID da entidade*).
+## 0. Nomes dos aparelhos (Entity IDs)
 
-| Aparelho | Nome usado nos exemplos | Observação |
+Para conferir: *Settings → Devices & services → Entities* → clique na
+entidade → ⚙️ → campo **Entity ID**.
+
+| Aparelho | Entity ID | Situação |
 |---|---|---|
-| Luz sala | `light.luz_sala` | pode aparecer como `switch.` |
-| Luz corredor | `light.luz_corredor` | |
-| Luz quarto | `light.luz_quarto` | |
-| Luz cozinha | `light.luz_cozinha` | |
-| Luz lavanderia | `light.luz_lavanderia` | |
-| Luz quintal | `light.luz_quintal` | |
-| Ventilador sala | `fan.ventilador_sala` | se for tomada/interruptor: `switch.ventilador_sala` e ações `switch.turn_on/off` |
-| Ventilador quarto | `fan.ventilador_quarto` | idem |
-| TV sala | `media_player.tv_sala` | depende da integração da TV |
-| Irrigação | `switch.irrigacao` | |
-| Interruptor livre | `switch.interruptor_livre` | usado como "botão boa noite" |
-| Echo Dot 3 (sala) | `notify.living_room_echo_dot_sala_announce` | ✅ conferido (Alexa Devices) |
-| Echo Dot 2 (cozinha) | `notify.kitchen_echo_dot_cozinha_announce` | ✅ conferido (Alexa Devices) |
-| Grupo Alexa "Todo lugar" | *(a conferir)* | anúncio em todos os Echo de uma vez; a TV LG também tem Alexa |
-| Previsão do tempo | `weather.forecast_casa` | criada no onboarding (pode ser `weather.forecast_home`) |
+| Luz sala | `switch.CONFIRMAR_luz_sala` | ❓ provável `switch.living_room_channel_1_switch` |
+| Luz corredor | `switch.living_room_corredor_socket` | ✅ |
+| Luz quarto | `switch.bedroom_luz_quarto_switch_1` | ✅ |
+| Luz cozinha | `switch.kitchen_cozinha_switch_1` | ✅ |
+| Luz lavanderia | `light.quintal_luz_lavanderia` | ✅ (única `light.` da casa) |
+| Luz quintal | `switch.CONFIRMAR_luz_quintal` | ❓ provável `switch.quintal_channel_2_switch` |
+| Ventilador sala | `switch.living_room_ventilador_sala_socket` | ✅ (tomada) |
+| Ventilador quarto | `switch.bedroom_ventilador_quarto_socket` | ✅ (tomada) |
+| Irrigação | `switch.irrigador_switch_1` | ✅ |
+| Interruptor livre | `switch.CONFIRMAR_interruptor_livre` | ❓ provável `switch.interruptor_sala_channel_3_switch` |
+| TV (Alexa da TV) | `media_player.living_room_luis_s_lg_webos_2023_tv` | ⚠️ vem da Alexa Devices — ver nota |
+| Echo Dot sala | `notify.living_room_echo_dot_sala_announce` | ✅ |
+| Echo Dot cozinha | `notify.kitchen_echo_dot_cozinha_announce` | ✅ |
+| Todos os Echo ("Todo lugar") | `notify.todo_lugar_announce` | ✅ |
+| Previsão do tempo | `weather.home` | ✅ |
 
-Dica: uma luz que aparece como `switch.luz_x` funciona igual; troque
-`light.` por `switch.` **e** `light.turn_on/off` por `switch.turn_on/off`.
+Notas:
+
+- **Não existe `fan.`**: os ventiladores são tomadas (`switch.`).
+- Luzes misturam `switch.` e `light.`; por isso as listas usam
+  `homeassistant.turn_on/turn_off`, que serve para os dois.
+- **TV:** a entidade vem da **Alexa embutida na TV**, não do controle da TV.
+  Provavelmente **não informa se a TV está ligada nem consegue desligá-la**.
+  As partes com TV (S1 e A7) estão marcadas como "testar". Para controle de
+  verdade, adicionar a integração **LG webOS TV** (TV ligada → *Add
+  integration → LG webOS TV* → aceitar na tela da TV) e trocar o ID.
+- Entidades extras que existem mas não são usadas aqui:
+  `switch.living_room_corredor_child_lock` (trava infantil da tomada),
+  `switch.living_room_luis_s_lg_webos_2023_tv_do_not_disturb`.
 
 ---
 
@@ -68,13 +79,13 @@ actions:
           - condition: trigger
             id: ligar
         sequence:
-          - action: light.turn_on
+          - action: switch.turn_on
             target:
-              entity_id: light.luz_quintal
+              entity_id: switch.CONFIRMAR_luz_quintal
     default:
-      - action: light.turn_off
+      - action: switch.turn_off
         target:
-          entity_id: light.luz_quintal
+          entity_id: switch.CONFIRMAR_luz_quintal
 mode: single
 ```
 
@@ -86,12 +97,12 @@ description: "Se a luz da lavanderia ou do corredor ficar 15 min acesa, apaga."
 triggers:
   - trigger: state
     entity_id:
-      - light.luz_lavanderia
-      - light.luz_corredor
+      - light.quintal_luz_lavanderia
+      - switch.living_room_corredor_socket
     to: "on"
     for: "00:15:00"
 actions:
-  - action: light.turn_off
+  - action: homeassistant.turn_off
     target:
       entity_id: "{{ trigger.entity_id }}"
 mode: parallel
@@ -107,12 +118,12 @@ triggers:
     at: "08:00:00"
 conditions:
   - condition: state
-    entity_id: light.luz_quintal
+    entity_id: switch.CONFIRMAR_luz_quintal
     state: "on"
 actions:
-  - action: light.turn_off
+  - action: switch.turn_off
     target:
-      entity_id: light.luz_quintal
+      entity_id: switch.CONFIRMAR_luz_quintal
 mode: single
 ```
 
@@ -122,32 +133,31 @@ mode: single
 
 ### S1. Script "Boa noite"
 
-Apaga tudo, deixa o ventilador do quarto ligado, liga o modo dormir e a Alexa
-da sala confirma.
+Apaga tudo, desliga o ventilador da sala, deixa o ventilador do quarto ligado,
+liga o modo dormir e a Alexa da sala confirma. (Desligar a TV: **testar** —
+ver nota da TV; se não funcionar, o resto do script continua.)
 
 ```yaml
 alias: "Boa noite"
 icon: mdi:weather-night
 sequence:
-  - action: light.turn_off
+  - action: homeassistant.turn_off
     target:
       entity_id:
-        - light.luz_sala
-        - light.luz_corredor
-        - light.luz_cozinha
-        - light.luz_lavanderia
-        - light.luz_quintal
-        - light.luz_quarto
-  - action: fan.turn_off
-    target:
-      entity_id: fan.ventilador_sala
+        - switch.CONFIRMAR_luz_sala
+        - switch.living_room_corredor_socket
+        - switch.kitchen_cozinha_switch_1
+        - light.quintal_luz_lavanderia
+        - switch.CONFIRMAR_luz_quintal
+        - switch.bedroom_luz_quarto_switch_1
+        - switch.living_room_ventilador_sala_socket
   - action: media_player.turn_off
     target:
-      entity_id: media_player.tv_sala
+      entity_id: media_player.living_room_luis_s_lg_webos_2023_tv
     continue_on_error: true
-  - action: fan.turn_on
+  - action: switch.turn_on
     target:
-      entity_id: fan.ventilador_quarto
+      entity_id: switch.bedroom_ventilador_quarto_socket
   - action: input_boolean.turn_on
     target:
       entity_id: input_boolean.modo_dormir
@@ -162,15 +172,15 @@ mode: single
 
 ### A4. Interruptor livre vira o "botão boa noite"
 
-O interruptor inteligente sem carga vira um botão: **qualquer toque** nele
-roda o script "Boa noite". (Crie o script S1 antes.)
+O botão do interruptor que não tem nada ligado vira um botão: **qualquer
+toque** nele roda o script "Boa noite". (Crie o script S1 antes.)
 
 ```yaml
 alias: "Sala - Interruptor livre roda Boa noite"
 description: "Qualquer mudança no interruptor livre dispara o script Boa noite."
 triggers:
   - trigger: state
-    entity_id: switch.interruptor_livre
+    entity_id: switch.CONFIRMAR_interruptor_livre
     not_from:
       - unavailable
       - unknown
@@ -203,19 +213,19 @@ actions:
   - action: input_boolean.turn_off
     target:
       entity_id: input_boolean.modo_dormir
-  - action: fan.turn_off
+  - action: switch.turn_off
     target:
-      entity_id: fan.ventilador_quarto
-  - action: light.turn_on
+      entity_id: switch.bedroom_ventilador_quarto_socket
+  - action: switch.turn_on
     target:
-      entity_id: light.luz_cozinha
+      entity_id: switch.kitchen_cozinha_switch_1
   - action: notify.send_message
     target:
       entity_id: notify.kitchen_echo_dot_cozinha_announce
     data:
       message: >-
         Bom dia! Agora está fazendo
-        {{ state_attr('weather.forecast_casa', 'temperature') | round(0) }} graus.
+        {{ state_attr('weather.home', 'temperature') | round(0) }} graus.
     continue_on_error: true
 mode: single
 ```
@@ -230,33 +240,39 @@ triggers:
     at: "05:00:00"
 conditions:
   - condition: state
-    entity_id: fan.ventilador_quarto
+    entity_id: switch.bedroom_ventilador_quarto_socket
     state: "on"
 actions:
-  - action: fan.turn_off
+  - action: switch.turn_off
     target:
-      entity_id: fan.ventilador_quarto
+      entity_id: switch.bedroom_ventilador_quarto_socket
 mode: single
 ```
 
 ### A7. "Modo cinema": TV ligada à noite apaga corredor e cozinha
+
+> ⚠️ **Testar antes:** depende de a entidade da TV mudar de `off` para outro
+> estado quando a TV liga. Com a entidade da Alexa isso pode não acontecer.
+> Ligue a TV e veja o estado em *Settings → Developer tools → States*
+> (`media_player.living_room_luis_s_lg_webos_2023_tv`). Se não mudar, use a
+> integração **LG webOS TV** e troque o ID.
 
 ```yaml
 alias: "Sala - Modo cinema"
 description: "Ao ligar a TV depois do pôr do sol, apaga corredor e cozinha."
 triggers:
   - trigger: state
-    entity_id: media_player.tv_sala
+    entity_id: media_player.living_room_luis_s_lg_webos_2023_tv
     from: "off"
 conditions:
   - condition: sun
     after: sunset
 actions:
-  - action: light.turn_off
+  - action: switch.turn_off
     target:
       entity_id:
-        - light.luz_corredor
-        - light.luz_cozinha
+        - switch.living_room_corredor_socket
+        - switch.kitchen_cozinha_switch_1
 mode: single
 ```
 
@@ -271,8 +287,9 @@ aparecem como entidades na interface:
 - **Irrigação - horário** (`input_datetime.irrigacao_horario`) — ex.: 06:00.
 - **Irrigação - duração** (`input_number.irrigacao_minutos`) — ex.: 15 min.
 
-Na primeira vez, ajuste o horário e a duração (em *Configurações → Entidades*
-ou colocando-os num painel) e ligue a "Irrigação automática".
+Na primeira vez, ajuste o horário e a duração (em *Settings → Devices &
+services → Entities*, ou colocando-os num painel) e ligue a "Irrigação
+automática".
 
 ### A8. Rega programada (pula se estiver chovendo)
 
@@ -289,7 +306,7 @@ conditions:
   - condition: not
     conditions:
       - condition: state
-        entity_id: weather.forecast_casa
+        entity_id: weather.home
         state:
           - rainy
           - pouring
@@ -297,34 +314,35 @@ conditions:
 actions:
   - action: switch.turn_on
     target:
-      entity_id: switch.irrigacao
+      entity_id: switch.irrigador_switch_1
   - delay:
       minutes: "{{ states('input_number.irrigacao_minutos') | int(15) }}"
   - action: switch.turn_off
     target:
-      entity_id: switch.irrigacao
+      entity_id: switch.irrigador_switch_1
 mode: single
 ```
 
 ### A9. Segurança: irrigação nunca fica ligada mais de 60 min
 
-Protege contra esquecer a irrigação ligada (manual ou por falha).
+Protege contra esquecer a irrigação ligada (manual ou por falha). Avisa em
+**todos os Echo**.
 
 ```yaml
 alias: "Quintal - Irrigação: desliga após 60 min"
-description: "Se a irrigação ficar ligada 60 min seguidos, desliga e avisa na cozinha."
+description: "Se a irrigação ficar ligada 60 min seguidos, desliga e avisa em todos os Echo."
 triggers:
   - trigger: state
-    entity_id: switch.irrigacao
+    entity_id: switch.irrigador_switch_1
     to: "on"
     for: "01:00:00"
 actions:
   - action: switch.turn_off
     target:
-      entity_id: switch.irrigacao
+      entity_id: switch.irrigador_switch_1
   - action: notify.send_message
     target:
-      entity_id: notify.kitchen_echo_dot_cozinha_announce
+      entity_id: notify.todo_lugar_announce
     data:
       message: "Atenção: a irrigação ficou ligada uma hora e foi desligada."
     continue_on_error: true
@@ -343,8 +361,8 @@ description: "Avisa na sala se a irrigação ou a luz do quintal ficarem indispo
 triggers:
   - trigger: state
     entity_id:
-      - switch.irrigacao
-      - light.luz_quintal
+      - switch.irrigador_switch_1
+      - switch.CONFIRMAR_luz_quintal
     to: "unavailable"
     for: "00:30:00"
 actions:
@@ -374,19 +392,19 @@ conditions:
 actions:
   - delay:
       minutes: "{{ range(5, 40) | random }}"
-  - action: light.turn_on
+  - action: switch.turn_on
     target:
       entity_id:
-        - light.luz_sala
-        - light.luz_quintal
+        - switch.CONFIRMAR_luz_sala
+        - switch.CONFIRMAR_luz_quintal
   - delay:
       hours: 3
       minutes: "{{ range(0, 50) | random }}"
-  - action: light.turn_off
+  - action: switch.turn_off
     target:
       entity_id:
-        - light.luz_sala
-        - light.luz_quintal
+        - switch.CONFIRMAR_luz_sala
+        - switch.CONFIRMAR_luz_quintal
 mode: single
 ```
 
@@ -407,15 +425,15 @@ mode: single
 
 Registrar aqui quais automações foram criadas e ajustes feitos:
 
-- [ ] A1 Quintal pôr do sol / 23h
+- [ ] A1 Quintal pôr do sol / 23h *(precisa do ID da luz quintal)*
 - [ ] A2 Lavanderia/corredor esquecidas
-- [ ] A3 Quintal acesa de dia
-- [ ] S1 Script Boa noite
-- [ ] A4 Interruptor livre → Boa noite
+- [ ] A3 Quintal acesa de dia *(precisa do ID da luz quintal)*
+- [ ] S1 Script Boa noite *(precisa dos IDs da luz sala e quintal)*
+- [ ] A4 Interruptor livre → Boa noite *(precisa do ID do interruptor livre)*
 - [ ] A5 Bom dia
 - [ ] A6 Ventilador quarto às 5h
-- [ ] A7 Modo cinema
+- [ ] A7 Modo cinema *(testar a entidade da TV)*
 - [ ] A8 Irrigação programada
 - [ ] A9 Irrigação limite 60 min
-- [ ] A10 Aparelho offline
-- [ ] A11 Modo férias
+- [ ] A10 Aparelho offline *(precisa do ID da luz quintal)*
+- [ ] A11 Modo férias *(precisa dos IDs da luz sala e quintal)*

@@ -234,6 +234,14 @@ suporta a placa → continua Home Assistant Container.
       `..._speak`), não o aparelho inteiro — senão a mensagem vai para as duas.
 - [x] `entity_id` dos Echo: `notify.living_room_echo_dot_sala_announce` e
       `notify.kitchen_echo_dot_cozinha_announce` (doc 11 atualizado). HA está em inglês.
+- [x] Entity IDs reais coletados (Claude no Chrome, só leitura) e aplicados ao
+      doc 11: ventiladores são `switch.` (não há `fan.`), só a lavanderia é
+      `light.`, previsão `weather.home`, grupo Alexa `notify.todo_lugar_announce`.
+      Validado com `check_config` (11 automações + 1 script, sem erros).
+- [ ] Confirmar os 3 canais do interruptor de 3 botões (luz sala, luz quintal,
+      interruptor livre) — marcados `CONFIRMAR` no doc 11.
+- [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
+      adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
 
 ## Modelo para próximas entradas
