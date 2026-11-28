@@ -136,7 +136,8 @@ Acesse `http://192.168.0.126:8123`.
 
 ## Pendente / depois
 
-- **IPv6**: a rede de casa tem IPv6 quebrado (ver
+- **IPv6**: testado em 2026-11-28 e **funcionando** na placa (não foi
+  preciso desligar). Se voltar a dar lentidão, ver
   [10-solucao-de-problemas](10-solucao-de-problemas.md#downloadsintegrações-de-nuvem-travam-ou-dão-timed-out-ipv6-quebrado)); a placa recebe
   IPv6, então provavelmente será preciso desligá-lo como na VM.
 - **Hub + Ethernet**: hub USB-C **com entrada de energia (PD)**, fonte 5 V/3 A

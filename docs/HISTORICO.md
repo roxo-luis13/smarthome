@@ -221,7 +221,8 @@ suporta a placa → continua Home Assistant Container.
 - [x] Dados do Docker movidos para `/home/arduino/docker` (feito à mão, mesmos passos do script; imagens do App Lab preservadas).
 - [ ] Apagar `/var/lib/docker.old` depois de testar o App Lab.
 - [ ] `setup.sh` + `docker compose up -d`; refazer integrações (Smart Life, LG, HACS).
-- [ ] Verificar IPv6 (provável desligar de novo).
+- [x] IPv6 testado na placa (2026-11-28): IPv4 e IPv6 respondem rápido (301 em ~0,2 s) → **não** foi preciso desligar o IPv6. Se Smart Life/HACS ficarem lentos, refazer o teste do doc 10.
+- [x] Home Assistant e Mosquitto rodando (`docker compose up -d`); usuário do HA criado.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
 
 ## Modelo para próximas entradas
