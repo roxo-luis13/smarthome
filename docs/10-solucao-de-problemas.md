@@ -82,6 +82,20 @@ integração **Meteorologisk institutt (Met.no)**, criada no onboarding.
 Enquanto estiver indisponível, a irrigação (A8 do doc 11) **não pula** dias de
 chuva, e o "Bom dia" (A5) fala sem a temperatura.
 
+## Depois de reiniciar a placa, várias integrações ficam "Failed setup"
+
+Visto nesta casa em 2026-11-28 (UNO Q no Wi-Fi): o HA sobe antes de o Wi-Fi
+conectar, e as integrações de nuvem (Smart Life, LG, Alexa, Gemini, Met.no)
+falham. **Resolveu:** reiniciar só o HA depois que a rede estiver de pé:
+
+```bash
+cd ~/smarthome && docker compose restart homeassistant
+```
+
+Se continuar: ver a mensagem de erro da integração e conferir `date` (relógio
+errado quebra as conexões seguras). Se acontecer a cada reinício, fazer o
+Docker esperar a rede (`network-online.target`) — ainda não aplicado.
+
 ## Smart Life: aparelho demora > 60 s ou não obedece pelo HA (mas o app funciona)
 
 Sintoma visto nesta casa: botão muda no HA, a luz não reage; app Smart Life e

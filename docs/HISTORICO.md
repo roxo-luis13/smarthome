@@ -251,6 +251,10 @@ suporta a placa → continua Home Assistant Container.
       (A12 do doc 11, substitui a A5). Conferir o Entity ID `ai_task.` real.
 - [ ] (Opcional) Google Agenda via **Remote Calendar** (endereço secreto iCal) para o
       bom-dia lembrar os compromissos; conferir o ID `calendar.google`.
+- [ ] Hub + Ethernet: com o cabo, a placa sumiu da rede (busca na porta 8123 não
+      achou). Voltou ao Wi-Fi (`192.168.0.126`). Investigar o adaptador/energia do hub.
+- [x] Após reiniciar, integrações em "Failed setup": resolvido com
+      `docker compose restart homeassistant` (doc 10). Se repetir, fazer o Docker esperar a rede.
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
       adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
