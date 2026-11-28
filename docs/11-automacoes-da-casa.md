@@ -233,6 +233,96 @@ actions:
 mode: single
 ```
 
+### A12. Bom dia inteligente (Gemini escreve, Alexa fala)
+
+**Substitui a A5** — use uma ou outra, não as duas. Faz o mesmo que a A5
+(desliga modo dormir e ventilador do quarto, acende a cozinha) e, em vez de
+uma frase fixa, o **Gemini** escreve um bom-dia com a previsão do dia, luzes
+esquecidas acesas e a irrigação; o Echo da cozinha fala.
+
+Pré-requisito: integração do Gemini configurada (ver
+[05-aparelhos-wifi-nuvem.md](05-aparelhos-wifi-nuvem.md#gemini-ia-do-google)).
+
+> ⚠️ **Confira antes de colar:** a integração **Google Gemini** cria a
+> entidade "Google AI Task" (conferido no código do HA 2026.11.3), então o ID
+> deve ser `ai_task.google_ai_task` — mas confirme em *Settings → Devices &
+> services → Entities* (busque `ai_task.`) e troque se for diferente.
+
+Se o Gemini falhar (internet, limite da chave), o Echo diz só "Bom dia!" e o
+resto da rotina roda normalmente.
+
+```yaml
+alias: "Casa - Bom dia inteligente (Gemini)"
+description: "Rotina da manhã nos dias úteis; o Gemini escreve o bom-dia e o Echo da cozinha fala."
+triggers:
+  - trigger: time
+    at: "06:30:00"
+conditions:
+  - condition: time
+    weekday: [mon, tue, wed, thu, fri]
+  - condition: state
+    entity_id: input_boolean.modo_ferias
+    state: "off"
+actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.modo_dormir
+  - action: switch.turn_off
+    target:
+      entity_id: switch.bedroom_ventilador_quarto_socket
+  - action: light.turn_on
+    target:
+      entity_id: light.kitchen_cozinha_switch_1
+  - action: weather.get_forecasts
+    target:
+      entity_id: weather.home
+    data:
+      type: daily
+    response_variable: previsao
+    continue_on_error: true
+  - action: ai_task.generate_data
+    data:
+      entity_id: ai_task.google_ai_task
+      task_name: "Bom dia"
+      instructions: >-
+        Você é a assistente da casa. Escreva um bom-dia em português do Brasil
+        para ser FALADO por uma Alexa: no máximo 3 frases curtas e 250
+        caracteres, tom simpático, sem emojis, sem markdown, números inteiros.
+        Fale da temperatura agora e da previsão de hoje (máxima, mínima e se
+        vai chover). Se houver luzes acesas, avise quais. Se a irrigação
+        automática estiver ligada, diga o horário dela; se a previsão indicar
+        chuva, sugira desligá-la hoje. Não invente nada além destes dados.
+
+        Agora: {{ states('weather.home') }},
+        {{ state_attr('weather.home', 'temperature') }} graus.
+        Previsão de hoje:
+        {% if previsao is defined and previsao['weather.home'] is defined
+              and previsao['weather.home'].forecast %}
+        {{ previsao['weather.home'].forecast[0] | tojson }}
+        {% else %}indisponível{% endif %}
+        Luzes acesas:
+        {{ states.light | selectattr('state', 'eq', 'on')
+           | map(attribute='name') | list | join(', ') or 'nenhuma' }}.
+        Irrigação automática:
+        {{ 'ligada' if is_state('input_boolean.irrigacao_automatica', 'on') else 'desligada' }},
+        às {{ states('input_datetime.irrigacao_horario')[:5] }}, por
+        {{ states('input_number.irrigacao_minutos') | int(0) }} minutos.
+    response_variable: resposta
+    continue_on_error: true
+  - action: notify.send_message
+    target:
+      entity_id: notify.kitchen_echo_dot_cozinha_announce
+    data:
+      message: >-
+        {% if resposta is defined and resposta.data %}{{ resposta.data }}{% else %}Bom dia!{% endif %}
+    continue_on_error: true
+mode: single
+```
+
+**Testar sem esperar as 6h30:** depois de salvar, abra a automação → ⋮ →
+**Run actions** (executa as ações ignorando horário e condições). Atenção:
+isso também desliga o ventilador do quarto e acende a cozinha.
+
 ### A6. Ventilador do quarto desliga de madrugada
 
 ```yaml
@@ -433,10 +523,11 @@ Registrar aqui quais automações foram criadas e ajustes feitos:
 - [ ] A3 Quintal acesa de dia
 - [ ] S1 Script Boa noite
 - [ ] A4 Interruptor livre → Boa noite
-- [ ] A5 Bom dia
+- [ ] A5 Bom dia (ou A12)
 - [ ] A6 Ventilador quarto às 5h
 - [ ] A7 Modo cinema *(testar a entidade da TV)*
 - [ ] A8 Irrigação programada
 - [ ] A9 Irrigação limite 60 min
 - [ ] A10 Aparelho offline
 - [ ] A11 Modo férias
+- [ ] A12 Bom dia inteligente (Gemini) — substitui a A5

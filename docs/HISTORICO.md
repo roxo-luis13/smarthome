@@ -247,6 +247,8 @@ suporta a placa → continua Home Assistant Container.
       (quintal). Originais ficam ocultos. Doc 11 atualizado e validado.
 - [ ] Renomear os nomes exibidos ("Channel 1 Switch" → "Luz sala" etc.) antes do painel 3D.
 - [x] `weather.home` estava "Unavailable": resolvido com **Reload** da integração Met.no (doc 10). A5 agora fala sem temperatura se a previsão faltar.
+- [ ] Gemini: configurar integração (doc 05) e criar o **Bom dia inteligente**
+      (A12 do doc 11, substitui a A5). Conferir o Entity ID `ai_task.` real.
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
       adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).

@@ -129,6 +129,32 @@ Há duas coisas diferentes:
    Assistant Cloud, pago) se quiser comandar pela voz coisas que só existem no
    HA (cenas, scripts, "modo férias").
 
+### Gemini (IA do Google)
+
+Usado nesta casa para o **Bom dia inteligente** (A12 do
+[11-automacoes-da-casa.md](11-automacoes-da-casa.md)): o Gemini escreve o texto
+e o Echo fala. **A Alexa não conversa com o Gemini** — o caminho é só
+HA → Gemini → texto → Echo. Para conversar por voz com o Gemini, use o
+**Assist** no app do HA.
+
+1. **Chave de API (grátis):** em <https://aistudio.google.com/app/apikey>,
+   entre com a conta Google → **Create API key** → copie. Guarde como senha;
+   não cole em chats.
+2. **No HA:** *Settings → Devices & services → + Add integration* → busque
+   **Google Gemini** → cole a chave → **Submit**.
+3. **Conferir as entidades criadas:** *Settings → Devices & services →
+   Entities* → busque `ai_task.` e `conversation.` e anote os Entity IDs.
+   A integração cria "Google AI Task", "Google AI Conversation", "Google AI
+   TTS" e "Google AI STT" (nomes padrão no HA 2026.11.3).
+4. *(Opcional)* **AI suggestions:** *Settings → System → AI* → escolha a
+   entidade `ai_task` do Gemini nos campos e **Save**.
+5. *(Opcional)* **Conversar com a casa:** *Settings → Voice assistants* →
+   no assistente, em **Conversation agent**, escolha o Gemini. Em **Expose**,
+   libere só o que ele pode controlar (**deixe a irrigação de fora**).
+
+Cuidados: o plano gratuito tem limite de uso e o Google pode usar os dados
+enviados para melhorar os modelos; a IA pode errar.
+
 ### Ordem recomendada para começar
 
 1. **Smart Life** (a mais simples, só QR code).
