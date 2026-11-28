@@ -246,6 +246,7 @@ suporta a placa → continua Home Assistant Container.
       `light.kitchen_cozinha_switch_1` (cozinha), `light.quintal_channel_2_switch`
       (quintal). Originais ficam ocultos. Doc 11 atualizado e validado.
 - [ ] Renomear os nomes exibidos ("Channel 1 Switch" → "Luz sala" etc.) antes do painel 3D.
+- [x] `weather.home` estava "Unavailable": resolvido com **Reload** da integração Met.no (doc 10). A5 agora fala sem temperatura se a previsão faltar.
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
       adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).

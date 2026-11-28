@@ -68,6 +68,20 @@ cd ~/smarthome && docker compose restart homeassistant
 
 Para desfazer: `sudo rm /etc/sysctl.d/99-sem-ipv6.conf` e reiniciar o servidor.
 
+## Previsão do tempo "Unavailable" (`weather.home`)
+
+Visto nesta casa em 2026-11-28, logo após instalar no UNO Q. A previsão vem da
+integração **Meteorologisk institutt (Met.no)**, criada no onboarding.
+
+1. *Settings → Devices & services → Meteorologisk institutt (Met.no) → ⋮ →
+   **Reload***. **Nesta casa, só isso resolveu.**
+2. Se não resolver: conferir a localização em *Settings → System → General*.
+3. Testar a conexão da placa:
+   `curl -sS -o /dev/null -w "%{http_code}\n" -A teste-ha "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=-23.5&lon=-46.6"` (esperado `200`).
+
+Enquanto estiver indisponível, a irrigação (A8 do doc 11) **não pula** dias de
+chuva, e o "Bom dia" (A5) fala sem a temperatura.
+
 ## Smart Life: aparelho demora > 60 s ou não obedece pelo HA (mas o app funciona)
 
 Sintoma visto nesta casa: botão muda no HA, a luz não reage; app Smart Life e

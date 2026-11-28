@@ -226,8 +226,9 @@ actions:
       entity_id: notify.kitchen_echo_dot_cozinha_announce
     data:
       message: >-
-        Bom dia! Agora está fazendo
-        {{ state_attr('weather.home', 'temperature') | round(0) }} graus.
+        Bom dia!{% if state_attr('weather.home', 'temperature') is number %}
+        Agora está fazendo
+        {{ state_attr('weather.home', 'temperature') | round(0) | int }} graus.{% endif %}
     continue_on_error: true
 mode: single
 ```
