@@ -261,6 +261,9 @@ suporta a placa → continua Home Assistant Container.
       "Room3" do mapa assumido como quintal.
 - [ ] Luz da sala ligou sozinha (28/11 12:45): Activity mostra "Other" → veio de
       fora do HA (interruptor, Smart Life, Alexa). Conferir rotinas/agendamentos.
+- [ ] A13 (doc 11): luz do quarto depois das 19h → Alexa pergunta se vai dormir.
+      A Alexa Devices só fala, não ouve: a resposta é a rotina "Alexa, vou dormir",
+      que liga o canal 3 → A4 (agora volta o canal para off) roda o Boa noite.
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
       adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).

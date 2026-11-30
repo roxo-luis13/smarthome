@@ -171,28 +171,46 @@ sequence:
 mode: single
 ```
 
-### A4. Interruptor livre vira o "botão boa noite"
+### A4. Canal 3 (livre) vira o "botão boa noite" — também por voz
 
-O canal 3 do interruptor (sem nada ligado) vira um botão. É uma sugestão —
-o canal pode ser usado em qualquer outra automação, trocando a ação. Aqui, **qualquer
-toque** nele roda o script "Boa noite". (Crie o script S1 antes.)
+O canal 3 do interruptor (sem nada ligado) vira um botão: quando ele **liga**,
+roda o script "Boa noite" e **volta a desligar sozinho** — assim fica sempre
+desligado, pronto para o próximo toque. Funciona de dois jeitos:
+
+- **Toque físico** no canal 3;
+- **Voz:** "Alexa, vou dormir" → rotina da Alexa liga o canal 3 (ver abaixo).
+
+(Crie o script S1 antes.)
 
 ```yaml
-alias: "Sala - Interruptor livre roda Boa noite"
-description: "Qualquer mudança no interruptor livre dispara o script Boa noite."
+alias: "Sala - Canal 3 roda Boa noite"
+description: "Quando o canal 3 (livre) liga — toque ou rotina da Alexa — roda o Boa noite e desliga o canal."
 triggers:
   - trigger: state
     entity_id: switch.interruptor_sala_channel_3_switch
-    not_from:
-      - unavailable
-      - unknown
-    not_to:
-      - unavailable
-      - unknown
+    from: "off"
+    to: "on"
 actions:
   - action: script.boa_noite
+  - action: switch.turn_off
+    target:
+      entity_id: switch.interruptor_sala_channel_3_switch
 mode: single
 ```
+
+**Rotina na Alexa ("Alexa, vou dormir")** — no app Alexa:
+
+1. **Mais → Rotinas → +**.
+2. **Quando isto acontecer → Voz** → digite `vou dormir` → **Avançar**.
+3. **Adicionar ação → Casa inteligente** → escolha o **canal 3** do
+   interruptor (no app pode aparecer como "Channel 3", o nome que estiver no
+   Smart Life) → **Ligar** → **Avançar**.
+4. **De qual dispositivo?** → qualquer Echo → **Salvar**.
+
+> Por que assim: o HA consegue fazer a Alexa falar, mas **não recebe a
+> resposta** dela. A rotina usa a skill do Smart Life (que a Alexa já tem)
+> para "apertar" o canal 3, e o HA reage. Sim/não de verdade exigiria uma
+> skill própria da Alexa com o HA acessível pela internet.
 
 ### A5. Bom dia (dias de semana)
 
@@ -393,6 +411,52 @@ mode: single
 
 ---
 
+### A13. Luz do quarto à noite: Alexa pergunta se vai dormir
+
+Depois das 19h, quando a luz do quarto acende (pela Alexa, app ou interruptor),
+a Alexa da sala pergunta se você vai dormir. Respondendo **"Alexa, vou
+dormir"**, a rotina da A4 roda o Boa noite. Não pergunta se o modo dormir já
+estiver ligado, nem mais de uma vez a cada 30 min.
+
+Pré-requisitos: script S1, automação A4 e a rotina "vou dormir" na Alexa.
+
+```yaml
+alias: "Quarto - Pergunta se vai dormir"
+description: "Luz do quarto acesa depois das 19h: a Alexa pergunta se vai dormir."
+triggers:
+  - trigger: state
+    entity_id: light.bedroom_luz_quarto_switch_1
+    from: "off"
+    to: "on"
+conditions:
+  - condition: time
+    after: "19:00:00"
+    before: "03:00:00"
+  - condition: state
+    entity_id: input_boolean.modo_dormir
+    state: "off"
+  - condition: template
+    value_template: >-
+      {{ this.attributes.last_triggered is none
+         or now() - this.attributes.last_triggered > timedelta(minutes=30) }}
+actions:
+  - delay:
+      seconds: 3
+  - action: notify.send_message
+    target:
+      entity_id: notify.living_room_echo_dot_sala_announce
+    data:
+      message: "Luz do quarto acesa. Vai dormir? Se sim, diga: Alexa, vou dormir."
+    continue_on_error: true
+mode: single
+```
+
+O aviso sai no **Echo da sala** (o quarto não tem Echo). Para tocar nas duas
+ao mesmo tempo, troque pelo `notify` do grupo **Casa** (confira o ID em
+*Entities*, buscando `announce`).
+
+---
+
 ## Irrigação
 
 Usa três ajustes criados em `homeassistant/packages/irrigacao.yaml`, que
@@ -544,7 +608,7 @@ Registrar aqui quais automações foram criadas e ajustes feitos:
 - [ ] A2 Lavanderia/corredor esquecidas
 - [ ] A3 Quintal acesa de dia
 - [ ] S1 Script Boa noite
-- [ ] A4 Interruptor livre → Boa noite
+- [ ] A4 Canal 3 → Boa noite (+ rotina "vou dormir" na Alexa)
 - [ ] A5 Bom dia (ou A12)
 - [ ] A6 Ventilador quarto às 5h
 - [ ] A7 Modo cinema *(testar a entidade da TV)*
@@ -553,3 +617,4 @@ Registrar aqui quais automações foram criadas e ajustes feitos:
 - [ ] A10 Aparelho offline
 - [ ] A11 Modo férias
 - [ ] A12 Bom dia inteligente (Gemini) — substitui a A5
+- [ ] A13 Luz do quarto à noite → Alexa pergunta se vai dormir
