@@ -155,6 +155,22 @@ HA → Gemini → texto → Echo. Para conversar por voz com o Gemini, use o
 Cuidados: o plano gratuito tem limite de uso e o Google pode usar os dados
 enviados para melhorar os modelos; a IA pode errar.
 
+**Configurado nesta casa (2026-12-06), assistente "Casa"** (*Settings → Voice
+assistants*, preferido): idioma `pt`; conversa `conversation.google_ai_conversation`;
+voz→texto `stt.google_ai_stt` (pt-BR); texto→voz `tts.google_ai_tts` (pt-BR, voz
+zephyr); **Prefer handling commands locally** ligado. Expostos: as 6 luzes, os 2
+ventiladores, `input_boolean.modo_dormir`, `weather.home` (irrigação e canal 3
+**não**). Apelidos: "Francisco"/"ventilador do quarto", "luz da sala" etc.
+
+- O HA em Docker **não tem** voz→texto próprio: sem o Gemini (ou Nabu Casa), o
+  Assist não entende voz.
+- **Microfone só funciona no app do HA** (ou com HTTPS). Pelo navegador em
+  `http://192.168.0.126:8123` o Chrome bloqueia o microfone.
+- Há entidades duplicadas do Gemini com sufixo `_2` (segunda entrada da
+  integração, sem uso) — avaliar remover.
+- "Add-ons" (ex.: openWakeWord) só existem no Home Assistant OS; em Docker,
+  palavra de ativação exige um container Wyoming separado ou um satélite de voz.
+
 ### Google Agenda (só leitura)
 
 Usado no Bom dia inteligente (A12) para lembrar os compromissos do dia.

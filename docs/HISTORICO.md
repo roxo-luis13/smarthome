@@ -268,6 +268,11 @@ suporta a placa → continua Home Assistant Container.
 - [ ] Testar A14 e dar as permissões no A33.
 - [x] Horário do Bom dia agora é `input_datetime.bom_dia_horario`
       (`packages/rotina_manha.yaml`); A5/A12 usam ele — ajustar para 06:30.
+- [x] Assist "Casa" configurado com Gemini (STT/conversa/TTS, pt-BR, comandos
+      locais primeiro) e exposição revisada (doc 05). Teste por texto OK.
+- [ ] Testar o botão IA **no app do HA** do A33 (navegador http bloqueia microfone).
+- [ ] Decidir: remover entidades `_2` duplicadas do Gemini; revisar cenas e
+      switches "do not disturb" expostos à IA.
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
       adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
