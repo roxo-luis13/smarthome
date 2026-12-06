@@ -1,0 +1,10 @@
+# Package "rotina da manhã": horário do "Bom dia" ajustável pela interface
+# (painel do quarto). Usado pelas automações A5/A12 do doc 11.
+# Sem "initial": o valor escolhido na interface sobrevive a reinícios.
+# Na primeira vez fica 00:00 — ajuste no painel do quarto (ex.: 06:30).
+input_datetime:
+  bom_dia_horario:
+    name: "Bom dia - horário"
+    has_date: false
+    has_time: true
+    icon: mdi:weather-sunset-up

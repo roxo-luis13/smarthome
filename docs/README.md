@@ -19,6 +19,7 @@ precisar refazer tudo do zero em outro lugar, siga os arquivos **na ordem**.
 | 10 | [Solução de problemas](10-solucao-de-problemas.md) | Quando algo não funcionar |
 | 11 | [Automações desta casa](11-automacoes-da-casa.md) | Automações prontas para os aparelhos da casa (sala, quarto, cozinha, quintal) |
 | 12 | [Painel Casa 3D](12-painel-3d.md) | Planta 3D da casa com botões para acionar luzes, ventiladores e irrigação |
+| 13 | [Painel do quarto](13-painel-quarto.md) | Celular no quarto: painel, botão de IA e tela que apaga/acende sozinha |
 | — | [Histórico](HISTORICO.md) | Registro do que foi feito e das decisões tomadas |
 
 ## Resumo em 10 linhas

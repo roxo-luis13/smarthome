@@ -196,6 +196,11 @@ mode: single
 
 ### A5. Bom dia (dias de semana)
 
+O horário vem de `input_datetime.bom_dia_horario` (package
+`homeassistant/packages/rotina_manha.yaml`), ajustável no painel do quarto
+([13-painel-quarto.md](13-painel-quarto.md)). **Na primeira vez ajuste para
+06:30** — sem isso fica 00:00. (Vale também para a A12.)
+
 Desliga o modo dormir e o ventilador do quarto, acende a cozinha e a Alexa
 da cozinha diz a temperatura.
 
@@ -204,7 +209,7 @@ alias: "Casa - Bom dia (seg a sex)"
 description: "Rotina da manhã nos dias úteis."
 triggers:
   - trigger: time
-    at: "06:30:00"
+    at: input_datetime.bom_dia_horario
 conditions:
   - condition: time
     weekday: [mon, tue, wed, thu, fri]
@@ -262,7 +267,7 @@ alias: "Casa - Bom dia inteligente (Gemini)"
 description: "Rotina da manhã nos dias úteis; o Gemini escreve o bom-dia e o Echo da cozinha fala."
 triggers:
   - trigger: time
-    at: "06:30:00"
+    at: input_datetime.bom_dia_horario
 conditions:
   - condition: time
     weekday: [mon, tue, wed, thu, fri]
