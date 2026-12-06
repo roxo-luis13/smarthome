@@ -261,11 +261,11 @@ suporta a placa → continua Home Assistant Container.
       "Room3" do mapa assumido como quintal.
 - [ ] Luz da sala ligou sozinha (28/11 12:45): Activity mostra "Other" → veio de
       fora do HA (interruptor, Smart Life, Alexa). Conferir rotinas/agendamentos.
-- [ ] **Painel do quarto** (doc 13) no Samsung A33: Francisco = ventilador do
-      quarto; Boa noite = rotina da Alexa (botão; renomear para
-      `button.alexa_boa_noite`); tela pelo app grátis do HA (comandos
-      `command_screen_on` / `command_screen_off_timeout`, a conferir) — Fully Kiosk
-      descartado por ser pago; A14/A15 com IDs a confirmar.
+- [x] **Painel do quarto** (doc 13) no Samsung A33 criado (Claude no Chrome):
+      Francisco = ventilador do quarto; Boa noite = `button.alexa_boa_noite`
+      (rotina da Alexa); tela pelo app grátis do HA (`notify.mobile_app_sm_a336m`,
+      sensor `sensor.sm_a336m_light_sensor`); A14/A15 salvas. Fully Kiosk descartado (pago).
+- [ ] Testar A14 e dar as permissões no A33.
 - [x] Horário do Bom dia agora é `input_datetime.bom_dia_horario`
       (`packages/rotina_manha.yaml`); A5/A12 usam ele — ajustar para 06:30.
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,

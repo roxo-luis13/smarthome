@@ -13,10 +13,11 @@ estiver claro.
 
 **Como a tela é controlada:** o HA manda ao app *notificações de comando*
 (`notify.mobile_app_<celular>`): `command_screen_on` liga a tela e
-`command_screen_off_timeout` muda o tempo para a tela apagar sozinha. Esses
-nomes são do app do HA para Android e **devem ser conferidos** em
-<https://companion.home-assistant.io/docs/notifications/notification-commands>
-antes de usar (não consegui abrir a página daqui).
+`command_screen_off_timeout` muda o tempo para a tela apagar sozinha (valor em
+`data → command`, em milissegundos). Conferido em 2026-12-06 na
+[documentação do app](https://companion.home-assistant.io/docs/notifications/notification-commands).
+O Android aplica o mínimo/máximo dele ao tempo de tela; `command_screen_on`
+não desbloqueia a tela de bloqueio (por isso o celular fica sem bloqueio).
 
 > Antes era o Fully Kiosk Browser (licença paga) — descartado: nada pago.
 
@@ -26,13 +27,13 @@ antes de usar (não consegui abrir a página daqui).
 |---|---|---|
 | Luz quarto | `light.bedroom_luz_quarto_switch_1` | ✅ |
 | Francisco (ventilador do quarto) | `switch.bedroom_ventilador_quarto_socket` | ✅ |
-| Rotina Boa noite (rotina da Alexa) | `button.alexa_boa_noite` | ⚠️ renomear (ver passo 1) |
+| Rotina Boa noite (rotina da Alexa) | `button.alexa_boa_noite` | ✅ renomeado |
 | Modo dormir | `input_boolean.modo_dormir` | ✅ |
 | Horário do Bom dia | `input_datetime.bom_dia_horario` | ✅ (package `rotina_manha.yaml`) |
 | Previsão | `weather.home` | ✅ |
 | Agenda | `calendar.google` | só aparece se o Google Agenda for adicionado (doc 05) |
-| Comandos para o celular | `notify.mobile_app_CONFIRMAR` | ❓ criado ao logar o app no A33 |
-| Luz ambiente (app do HA) | `sensor.CONFIRMAR_luz_quarto` | ❓ ativar o *Light sensor* no app |
+| Comandos para o celular | `notify.mobile_app_sm_a336m` | ✅ |
+| Luz ambiente (app do HA) | `sensor.sm_a336m_light_sensor` | ✅ (2 lx com o quarto escuro) |
 
 ## Passo a passo
 
@@ -198,8 +199,10 @@ views:
 
 ## Automações da tela
 
-> ⚠️ Conferir os nomes dos comandos na documentação do app (link acima) e
-> trocar `notify.mobile_app_CONFIRMAR` e `sensor.CONFIRMAR_luz_quarto`.
+Criadas em 2026-12-06 (pelo Claude no Chrome) com os IDs reais.
+
+> Efeito colateral: depois da A14, o tempo de tela fica em 30 s até a A15
+> voltá-lo para 10 min às 11h (só se estiver claro).
 
 ### A14. Tela apaga 30 s depois de apagar a luz do quarto
 
@@ -215,7 +218,7 @@ triggers:
     from: "on"
     to: "off"
 actions:
-  - action: notify.mobile_app_CONFIRMAR
+  - action: notify.mobile_app_sm_a336m
     data:
       message: command_screen_off_timeout
       data:
@@ -237,15 +240,15 @@ triggers:
     at: "11:00:00"
 conditions:
   - condition: numeric_state
-    entity_id: sensor.CONFIRMAR_luz_quarto
+    entity_id: sensor.sm_a336m_light_sensor
     above: 50
 actions:
-  - action: notify.mobile_app_CONFIRMAR
+  - action: notify.mobile_app_sm_a336m
     data:
       message: command_screen_off_timeout
       data:
         command: 600000
-  - action: notify.mobile_app_CONFIRMAR
+  - action: notify.mobile_app_sm_a336m
     data:
       message: command_screen_on
 mode: single
@@ -253,9 +256,11 @@ mode: single
 
 ## Status
 
-- [ ] Botão Boa noite renomeado para `button.alexa_boa_noite`
-- [ ] Usuário do celular criado
-- [ ] App do HA + Light sensor + permissões
-- [ ] Comandos de tela conferidos na documentação do app
-- [ ] IDs do notify e do sensor trocados nas A14/A15
-- [ ] Painel criado e horário do Bom dia ajustado
+- [x] Botão Boa noite renomeado para `button.alexa_boa_noite`
+- [x] Usuário próprio do celular (sem administrador)
+- [x] App do HA + Light sensor
+- [ ] Permissões no A33 (modificar configurações do sistema, bateria sem restrição, Proteger bateria)
+- [x] Comandos de tela conferidos na documentação do app
+- [x] A14/A15 criadas com os IDs reais
+- [x] Painel criado; horário do Bom dia em 06:30
+- [ ] Testar A14 (apagar a luz do quarto → tela apaga em ~30 s)
