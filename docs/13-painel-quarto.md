@@ -78,6 +78,32 @@ e 4 são na placa e no celular.
 > permissão na primeira vez). Num navegador comum, pelo endereço `http://`,
 > o microfone costuma ser bloqueado.
 
+## Palavra de ativação (falar sem tocar)
+
+O app do HA para Android tem **detecção de palavra de ativação no próprio
+celular** (microWakeWord; marcada como *experimental* na documentação): o áudio
+só vai para o HA depois da palavra. Gasta mais bateria (aqui o celular fica na
+tomada).
+
+1. **Settings → Companion app → Assist** (no A33) → ligue a detecção de
+   palavra de ativação → escolha a palavra (ex.: *"Hey Jarvis"*, *"Okay Nabu"*)
+   e o assistente **Casa**.
+2. O app pede permissão de microfone e para ficar ativo em segundo plano:
+   permita; bateria do app **sem restrições**.
+3. Teste: *"Hey Jarvis... liga o Francisco"*.
+
+- Só dá para escolher entre as palavras que o app oferece; um nome próprio
+  exigiria treinar um modelo e não há como carregá-lo no app (até onde foi
+  verificado).
+- Problemas relatados na comunidade: palavra que funciona só uma vez e
+  falhas em aparelhos Samsung. Se o app travar ou parar de abrir, a
+  documentação manda tirar o HA de **assistente digital padrão**.
+- O HA pode ligar/desligar a detecção por notificação de comando
+  (`command_wake_word_detection`) — ex.: desligar à noite.
+
+Fontes: [Assist on Android](https://www.home-assistant.io/docs/assist/android),
+[Companion app for Android (blog, 2025)](https://home-assistant.io/blog/2025/07/23/companion-app-for-android).
+
 ## YAML do painel
 
 ```yaml
