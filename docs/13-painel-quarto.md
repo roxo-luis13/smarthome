@@ -4,18 +4,21 @@ Painel só para o celular que fica no **quarto**, em pé, com tema escuro. A tel
 apaga 30 s depois de apagar a luz do quarto e liga sozinha às 11h se o quarto
 estiver claro.
 
-## Peças
+## Peças (tudo grátis)
 
-| Peça | Para quê | Custo |
-|---|---|---|
-| **App Home Assistant** (Play Store) | sensor de luz do celular; voz pelo botão IA | grátis |
-| **Fully Kiosk Browser** (Play Store) + licença **PLUS** | mostra o painel em tela cheia e deixa o HA **ligar/desligar a tela** (integração *Fully Kiosk Browser*, interruptor **Screen**) | licença única por aparelho |
-| Usuário próprio no HA, **sem ser administrador** | login do celular | — |
+| Peça | Para quê |
+|---|---|
+| **App Home Assistant** (Play Store) no A33 | mostra o painel; sensor de luz; recebe os comandos de tela (notificações de comando); voz do botão IA |
+| Usuário próprio no HA, **sem ser administrador** | login do celular |
 
-> Conferido no HA 2026.11.3: a integração Fully Kiosk Browser tem o
-> interruptor **Screen**, mas **não** tem sensor de luz — por isso o sensor
-> vem do app do HA. O controle remoto do Fully exige a licença PLUS; confirme
-> o preço no site do Fully antes de comprar.
+**Como a tela é controlada:** o HA manda ao app *notificações de comando*
+(`notify.mobile_app_<celular>`): `command_screen_on` liga a tela e
+`command_screen_off_timeout` muda o tempo para a tela apagar sozinha. Esses
+nomes são do app do HA para Android e **devem ser conferidos** em
+<https://companion.home-assistant.io/docs/notifications/notification-commands>
+antes de usar (não consegui abrir a página daqui).
+
+> Antes era o Fully Kiosk Browser (licença paga) — descartado: nada pago.
 
 ## Entidades
 
@@ -28,8 +31,8 @@ estiver claro.
 | Horário do Bom dia | `input_datetime.bom_dia_horario` | ✅ (package `rotina_manha.yaml`) |
 | Previsão | `weather.home` | ✅ |
 | Agenda | `calendar.google` | só aparece se o Google Agenda for adicionado (doc 05) |
-| Tela do celular (Fully) | `switch.CONFIRMAR_tela_quarto` | ❓ criado pela integração Fully Kiosk |
-| Luz ambiente (app do HA) | `sensor.CONFIRMAR_luz_quarto` | ❓ criado pelo app do HA |
+| Comandos para o celular | `notify.mobile_app_CONFIRMAR` | ❓ criado ao logar o app no A33 |
+| Luz ambiente (app do HA) | `sensor.CONFIRMAR_luz_quarto` | ❓ ativar o *Light sensor* no app |
 
 ## Passo a passo
 
@@ -37,33 +40,30 @@ estiver claro.
    contém o e-mail da conta — não deve ir para o repositório. *Settings →
    Devices & services → Entities* → busque `boa_noite` → clique → ⚙️ →
    **Entity ID** → `button.alexa_boa_noite` → **Update**.
-2. **Usuário do celular:** *Settings → People → Add person* → nome
+2. **Na placa:** `cd ~/smarthome && git pull && docker compose restart homeassistant`
+   (cria o `input_datetime.bom_dia_horario`).
+3. **Usuário do celular:** *Settings → People → Add person* → nome
    `Celular quarto`, **Allow login** ligado, **Administrator** desligado.
-3. **Ajustar o horário do Bom dia:** depois do `git pull` + restart (passo 8),
-   abra o painel e coloque **06:30** (sem isso fica 00:00).
-4. **App do HA no A33:** instale, entre com o usuário do passo 2. Em
-   *Settings → Companion app → Manage sensors* → ative **Light sensor**. Anote
-   o Entity ID (ex.: `sensor.galaxy_a33_light_sensor`).
-5. **Fully Kiosk Browser:** instale, ative a licença PLUS, e em *Settings*:
-   - **Start URL:** `http://192.168.0.126:8123/painel-quarto/quarto`
-     (faça o login do usuário do passo 2 na primeira vez);
-   - **Remote Administration** ligado, com uma **senha** própria;
-   - permissões de **administrador do dispositivo** (necessária para apagar a
-     tela) e para iniciar com o Android.
-6. **Integração no HA:** *Settings → Devices & services → + Add integration →
-   Fully Kiosk Browser* → IP do celular + senha do Remote Administration.
-   Anote o Entity ID do interruptor **Screen**.
-7. **Me passe os dois IDs** (Screen e Light sensor) para trocar os
-   `CONFIRMAR` das automações abaixo.
-8. **Na placa:** `cd ~/smarthome && git pull && docker compose restart homeassistant`.
-9. **Criar o painel:** *Settings → Dashboards → + Add dashboard → New
-   dashboard from scratch* → nome **Painel quarto**, URL `painel-quarto`,
-   ícone `mdi:bed` → **Create** → abra → ✏️ → **⋮ → Raw configuration
-   editor** → cole o YAML abaixo → **Save** → **Done**.
-10. **Tema escuro no celular:** no HA (no celular), clique no nome do usuário
-    → **Theme** → **Dark**. Brilho baixo no Fully (*Screen brightness*).
-11. **Bateria:** Samsung → *Configurações → Bateria → Proteger bateria*
-    (limita a 85%, evita a bateria estufar ligada 24h).
+4. **App do HA no A33:** instale, entre em `http://192.168.0.126:8123` com o
+   usuário do passo 3. Depois, no app:
+   - *Settings → Companion app → Manage sensors* → ative **Light sensor**;
+   - permita **Modificar configurações do sistema** ao app (pedido pelo
+     comando do tempo de tela) e deixe o app **sem restrição de bateria**
+     (Samsung: *Configurações → Aplicativos → Home Assistant → Bateria →
+     Sem restrições*);
+   - defina o painel do quarto como página inicial do app.
+5. **Painel:** *Settings → Dashboards → + Add dashboard → New dashboard from
+   scratch* → nome **Painel quarto**, URL `painel-quarto`, ícone `mdi:bed` →
+   **Create** → abra → ✏️ → **⋮ → Raw configuration editor** → cole o YAML
+   abaixo → **Save** → **Done**.
+6. **Horário do Bom dia:** no painel, coloque **06:30** (sem isso fica 00:00).
+7. **Automações A14/A15** (abaixo), trocando os `CONFIRMAR` pelos IDs reais.
+8. **Tema escuro:** no app, clique no nome do usuário → **Theme** → **Dark**.
+9. **Bateria:** Samsung → *Configurações → Bateria → Proteger bateria*
+   (limita a 85%, evita a bateria estufar ligada 24h).
+
+Os passos 1, 3, 5, 6 e 7 podem ser feitos pelo Claude no Chrome; os passos 2
+e 4 são na placa e no celular.
 
 ## O que tem no painel
 
@@ -73,10 +73,9 @@ estiver claro.
   **Ficou algo ligado** (só aparece se houver algo aceso fora do quarto) e
   **Apagar tudo menos o quarto** (pede confirmação).
 
-> **Botão IA:** a voz no navegador exige HTTPS; pelo endereço `http://` o
-> microfone pode ser bloqueado dentro do Fully. Se isso acontecer, o botão
-> ainda abre o Assist para **digitar**, e a voz fica pelo app do HA (definido
-> como assistente padrão: segurar o botão lateral).
+> **Botão IA:** dentro do app do HA o microfone funciona (o app pede a
+> permissão na primeira vez). Num navegador comum, pelo endereço `http://`,
+> o microfone costuma ser bloqueado.
 
 ## YAML do painel
 
@@ -199,32 +198,36 @@ views:
 
 ## Automações da tela
 
+> ⚠️ Conferir os nomes dos comandos na documentação do app (link acima) e
+> trocar `notify.mobile_app_CONFIRMAR` e `sensor.CONFIRMAR_luz_quarto`.
+
 ### A14. Tela apaga 30 s depois de apagar a luz do quarto
 
+Muda o tempo de tela do celular para 30 s: sem ninguém tocar, ela apaga.
 Vale para a luz apagada de qualquer jeito (painel, Alexa, interruptor).
 
 ```yaml
 alias: "Quarto - Apaga a tela 30 s após apagar a luz"
-description: "Luz do quarto apagou: espera 30 s e desliga a tela do celular do quarto."
+description: "Luz do quarto apagou: tempo de tela do celular do quarto vai para 30 s."
 triggers:
   - trigger: state
     entity_id: light.bedroom_luz_quarto_switch_1
     from: "on"
     to: "off"
 actions:
-  - delay:
-      seconds: 30
-  - action: switch.turn_off
-    target:
-      entity_id: switch.CONFIRMAR_tela_quarto
-mode: restart
+  - action: notify.mobile_app_CONFIRMAR
+    data:
+      message: command_screen_off_timeout
+      data:
+        command: 30000
+mode: single
 ```
 
 ### A15. Tela liga às 11h se o quarto estiver claro
 
-Se estiver escuro às 11h, a tela continua desligada. O limite de **50 lx** é
-um ponto de partida: veja o valor do sensor com o quarto claro e escuro e
-ajuste.
+Liga a tela e volta o tempo de tela para 10 min. Se estiver escuro às 11h,
+não faz nada. O limite de **50 lx** é um ponto de partida: veja o valor do
+sensor com o quarto claro e escuro e ajuste.
 
 ```yaml
 alias: "Quarto - Liga a tela às 11h se estiver claro"
@@ -237,9 +240,14 @@ conditions:
     entity_id: sensor.CONFIRMAR_luz_quarto
     above: 50
 actions:
-  - action: switch.turn_on
-    target:
-      entity_id: switch.CONFIRMAR_tela_quarto
+  - action: notify.mobile_app_CONFIRMAR
+    data:
+      message: command_screen_off_timeout
+      data:
+        command: 600000
+  - action: notify.mobile_app_CONFIRMAR
+    data:
+      message: command_screen_on
 mode: single
 ```
 
@@ -247,7 +255,7 @@ mode: single
 
 - [ ] Botão Boa noite renomeado para `button.alexa_boa_noite`
 - [ ] Usuário do celular criado
-- [ ] App do HA + Light sensor
-- [ ] Fully Kiosk PLUS + integração
-- [ ] IDs da tela e do sensor trocados nas A14/A15
+- [ ] App do HA + Light sensor + permissões
+- [ ] Comandos de tela conferidos na documentação do app
+- [ ] IDs do notify e do sensor trocados nas A14/A15
 - [ ] Painel criado e horário do Bom dia ajustado

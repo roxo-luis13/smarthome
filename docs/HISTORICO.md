@@ -263,8 +263,9 @@ suporta a placa → continua Home Assistant Container.
       fora do HA (interruptor, Smart Life, Alexa). Conferir rotinas/agendamentos.
 - [ ] **Painel do quarto** (doc 13) no Samsung A33: Francisco = ventilador do
       quarto; Boa noite = rotina da Alexa (botão; renomear para
-      `button.alexa_boa_noite`); tela via Fully Kiosk PLUS (interruptor Screen) e
-      sensor de luz do app do HA; A14/A15 com IDs a confirmar.
+      `button.alexa_boa_noite`); tela pelo app grátis do HA (comandos
+      `command_screen_on` / `command_screen_off_timeout`, a conferir) — Fully Kiosk
+      descartado por ser pago; A14/A15 com IDs a confirmar.
 - [x] Horário do Bom dia agora é `input_datetime.bom_dia_horario`
       (`packages/rotina_manha.yaml`); A5/A12 usam ele — ajustar para 06:30.
 - [ ] TV só aparece pela Alexa Devices: testar se o estado muda; se não,
