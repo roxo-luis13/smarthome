@@ -58,7 +58,7 @@ não desbloqueia a tela de bloqueio (por isso o celular fica sem bloqueio).
    **Create** → abra → ✏️ → **⋮ → Raw configuration editor** → cole o YAML
    abaixo → **Save** → **Done**.
 6. **Horário do Bom dia:** no painel, coloque **06:30** (sem isso fica 00:00).
-7. **Automações A14/A15** (abaixo), trocando os `CONFIRMAR` pelos IDs reais.
+7. **Automações A14/A15** (abaixo) — já com os IDs reais do A33.
 8. **Tema escuro:** no app, clique no nome do usuário → **Theme** → **Dark**.
 9. **Bateria:** Samsung → *Configurações → Bateria → Proteger bateria*
    (limita a 85%, evita a bateria estufar ligada 24h).
