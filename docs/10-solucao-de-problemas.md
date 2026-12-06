@@ -96,6 +96,19 @@ Se continuar: ver a mensagem de erro da integração e conferir `date` (relógio
 errado quebra as conexões seguras). Se acontecer a cada reinício, fazer o
 Docker esperar a rede (`network-online.target`) — ainda não aplicado.
 
+## `git pull` falha: "cannot create directory at 'homeassistant/www/...': Permission denied"
+
+Visto nesta casa em 2026-12-06. O HA roda como root no Docker e criou
+`homeassistant/www` como dono dela; o git (usuário `arduino`) não consegue
+escrever lá e o `git pull` para sem aplicar nada.
+
+```bash
+sudo chown -R arduino:arduino ~/smarthome/homeassistant/www
+cd ~/smarthome && git pull && docker compose restart homeassistant
+```
+
+O `scripts/setup.sh` agora cria a pasta antes e corrige o dono.
+
 ## Smart Life: aparelho demora > 60 s ou não obedece pelo HA (mas o app funciona)
 
 Sintoma visto nesta casa: botão muda no HA, a luz não reage; app Smart Life e

@@ -27,7 +27,12 @@ if [ "$MQTT_PASSWORD" = "troque-esta-senha" ]; then
 fi
 
 echo ">> Criando pastas de dados..."
-mkdir -p mosquitto/data mosquitto/log backups
+mkdir -p mosquitto/data mosquitto/log backups homeassistant/www
+# Pastas criadas pelo container ficam do root e o git não consegue atualizá-las.
+if [ "$(stat -c %U homeassistant/www)" != "$(id -un)" ]; then
+  echo ">> Ajustando dono de homeassistant/www (pede senha do sudo)..."
+  sudo chown -R "$(id -u):$(id -g)" homeassistant/www
+fi
 
 if [ ! -f homeassistant/secrets.yaml ]; then
   cp homeassistant/secrets.yaml.example homeassistant/secrets.yaml
