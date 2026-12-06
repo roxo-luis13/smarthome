@@ -20,6 +20,7 @@ homeassistant/*.log
 homeassistant/*.log.*
 homeassistant/*.fault
 homeassistant/.ha_run.lock
+homeassistant/.cache/
 
 # Dados do MQTT (vão no backup, não no git)
 mosquitto/data/
