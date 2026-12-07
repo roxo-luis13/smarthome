@@ -548,24 +548,111 @@ mode: single
 | Automação | Entity ID | Observação |
 |---|---|---|
 | Sistema - Aviso quando o Home Assistant inicia | `automation.sistema_aviso_quando_o_home_assistant_inicia` | do repositório (`homeassistant/automations.yaml`) + aviso no celular |
-| Casa - Bom dia inteligente (Gemini) — A12 | `automation.casa_bom_dia_inteligente_gemini` | **ajustada à mão:** horário **fixo 06:45** (não usa `input_datetime.bom_dia_horario`), **não desliga o ventilador do quarto**, fala no grupo **Casa** (`notify.casa_announce`); **condição de movimento** (abaixo) — proposta em 2026-12-07 |
+| Casa - Bom dia inteligente (Gemini) — A12 | `automation.casa_bom_dia_inteligente_gemini` | **ajustada à mão:** horário **fixo 06:45** (não usa `input_datetime.bom_dia_horario`), **não desliga o ventilador do quarto**, fala no grupo **Casa** (`notify.casa_announce`); versão que espera movimento na sala (abaixo) — proposta em 2026-12-07 |
 | Quarto - Apaga a tela 30 s após apagar a luz — A14 | `automation.quarto_apaga_a_tela_30_s_apos_apagar_a_luz` | doc 13 |
 | Quarto - Liga a tela às 11h se estiver claro — A15 | `automation.quarto_liga_a_tela_as_11h_se_estiver_claro` | doc 13; nunca executou (sensor 0 lx) |
 
-**Condição de movimento do Bom dia** (só roda se a Echo da sala detectou
-movimento nos últimos 5 min): acrescentar em `conditions:` da A12.
+**Bom dia esperando movimento na sala** (proposta de 2026-12-07, substitui a
+A12 em uso — mesmas ações dela): dias úteis, a partir das 6h45, roda quando a
+Echo da sala detecta movimento (agora ou nos últimos 5 min); se ninguém passar,
+espera o primeiro movimento **até as 9h**. Roda **no máximo uma vez por dia**
+(compara com a última execução). Sem movimento até as 9h, não roda naquele dia.
+Exige a detecção de presença da Echo ligada no app Alexa.
 
 ```yaml
+alias: "Casa - Bom dia inteligente (Gemini)"
+description: "Dias úteis, a partir das 6h45: roda quando a Echo da sala detecta movimento (até as 9h), uma vez por dia; o Gemini escreve o bom-dia e as Echo do grupo Casa falam."
+triggers:
+  - trigger: time
+    at: "06:45:00"
+  - trigger: state
+    entity_id: binary_sensor.living_room_echo_dot_sala_motion
+    to: "on"
+conditions:
+  - condition: time
+    after: "06:44:00"
+    before: "09:00:00"
+    weekday: [mon, tue, wed, thu, fri]
+  - condition: state
+    entity_id: input_boolean.modo_ferias
+    state: "off"
   - condition: template
     value_template: >-
       {% set m = states.binary_sensor.living_room_echo_dot_sala_motion %}
       {{ m is not none and (m.state == 'on'
          or (m.state == 'off' and now() - m.last_changed < timedelta(minutes=5))) }}
-```
+  - condition: template
+    value_template: >-
+      {{ this.attributes.last_triggered is none
+         or as_local(this.attributes.last_triggered).date() < now().date() }}
+actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.modo_dormir
+  - action: light.turn_on
+    target:
+      entity_id: light.kitchen_cozinha_switch_1
+  - action: weather.get_forecasts
+    target:
+      entity_id: weather.home
+    data:
+      type: daily
+    response_variable: previsao
+    continue_on_error: true
+  - action: calendar.get_events
+    target:
+      entity_id: calendar.google
+    data:
+      duration:
+        hours: 18
+    response_variable: agenda
+    continue_on_error: true
+  - action: ai_task.generate_data
+    data:
+      entity_id: ai_task.google_ai_task
+      task_name: "Bom dia"
+      instructions: >-
+        Você é a assistente da casa. Escreva um bom-dia em português do Brasil
+        para ser FALADO por uma Alexa: no máximo 4 frases curtas e 350
+        caracteres, tom simpático, sem emojis, sem markdown, números inteiros,
+        horários falados como "às 14h30". Fale da temperatura agora e da
+        previsão de hoje (máxima, mínima e se vai chover). Lembre os
+        compromissos de hoje da agenda (até 3, com horário; se não houver,
+        não fale da agenda). Se houver luzes acesas, avise quais. Se a irrigação
+        automática estiver ligada, diga o horário dela; se a previsão indicar
+        chuva, sugira desligá-la hoje. Não invente nada além destes dados.
 
-`on` = movimento agora; `off` com mudança há menos de 5 min = o movimento
-terminou há pouco. Estado `unavailable` não conta. Exige a **detecção de
-presença** da Echo ligada no app Alexa; confira em *History* se o sensor muda.
+        Agora: {{ states('weather.home') }},
+        {{ state_attr('weather.home', 'temperature') }} graus.
+        Previsão de hoje:
+        {% if previsao is defined and previsao['weather.home'] is defined
+              and previsao['weather.home'].forecast %}
+        {{ previsao['weather.home'].forecast[0] | tojson }}
+        {% else %}indisponível{% endif %}
+        Agenda de hoje:
+        {% if agenda is defined and agenda['calendar.google'] is defined %}
+        {% for e in agenda['calendar.google'].events %}
+        - {{ e.start }}: {{ e.summary }}
+        {% else %}nenhum compromisso{% endfor %}
+        {% else %}indisponível{% endif %}
+        Luzes acesas:
+        {{ states.light | selectattr('state', 'eq', 'on')
+           | map(attribute='name') | list | join(', ') or 'nenhuma' }}.
+        Irrigação automática:
+        {{ 'ligada' if is_state('input_boolean.irrigacao_automatica', 'on') else 'desligada' }},
+        às {{ states('input_datetime.irrigacao_horario')[:5] }}, por
+        {{ states('input_number.irrigacao_minutos') | int(0) }} minutos.
+    response_variable: resposta
+    continue_on_error: true
+  - action: notify.send_message
+    target:
+      entity_id: notify.casa_announce
+    data:
+      message: >-
+        {% if resposta is defined and resposta.data %}{{ resposta.data }}{% else %}Bom dia!{% endif %}
+    continue_on_error: true
+mode: single
+```
 
 Nenhum script criado no HA (o "Boa noite" usado é a **rotina da Alexa**,
 `button.alexa_boa_noite`). Cenas existentes (vindas de integrações):
