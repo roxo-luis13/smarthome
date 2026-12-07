@@ -73,8 +73,9 @@ e 4 são na placa e no celular.
   (abre o Assist já ouvindo); **Ficou algo ligado** (só aparece se houver
   algo aceso fora do quarto).
 - **Tela Agenda:** agenda do Google (se disponível) e **Modo dormir**.
-- **Tela Luzes:** todas as luzes da casa, agrupadas por cômodo (título com o
-  nome do cômodo em cima); toque liga/desliga.
+- **Tela Luzes:** os 4 cômodos lado a lado (Sala, Quarto, Cozinha, Quintal),
+  com o nome em cima e as luzes embaixo; toque liga/desliga. A lavanderia
+  mostra o brilho (ex.: 100%) por ser uma luz com dimmer.
 
 > **Botão IA:** dentro do app do HA o microfone funciona (o app pede a
 > permissão na primeira vez). Num navegador comum, pelo endereço `http://`,
@@ -109,7 +110,8 @@ Fontes: [Assist on Android](https://www.home-assistant.io/docs/assist/android),
 ## YAML do painel
 
 Versão **em uso** (lida do HA em 2026-12-06, depois dos ajustes feitos à mão),
-mais a tela **Luzes** (2026-12-07): **Quarto**, **Agenda** e **Luzes**.
+mais a tela **Luzes** (2026-12-07, layout ajustado à mão: 4 cômodos lado a
+lado, `type: panel`): **Quarto**, **Agenda** e **Luzes**.
 
 ```yaml
 views:
@@ -223,65 +225,66 @@ views:
   - title: Luzes
     path: luzes
     icon: "mdi:lightbulb-group"
-    type: sections
-    max_columns: 2
-    sections:
-      - type: grid
+    type: panel
+    cards:
+      - type: horizontal-stack
         cards:
-          - type: heading
-            heading: Sala
-            icon: "mdi:sofa"
-          - type: tile
-            entity: light.living_room_channel_1_switch
-            name: Luz sala
-            icon: "mdi:ceiling-light"
-            tap_action:
-              action: toggle
-          - type: tile
-            entity: light.living_room_corredor_socket
-            name: Luz corredor
-            icon: "mdi:wall-sconce-flat"
-            tap_action:
-              action: toggle
-      - type: grid
-        cards:
-          - type: heading
-            heading: Quarto
-            icon: "mdi:bed"
-          - type: tile
-            entity: light.bedroom_luz_quarto_switch_1
-            name: Luz quarto
-            icon: "mdi:ceiling-light"
-            tap_action:
-              action: toggle
-      - type: grid
-        cards:
-          - type: heading
-            heading: Cozinha
-            icon: "mdi:silverware-fork-knife"
-          - type: tile
-            entity: light.kitchen_cozinha_switch_1
-            name: Luz cozinha
-            icon: "mdi:ceiling-light"
-            tap_action:
-              action: toggle
-      - type: grid
-        cards:
-          - type: heading
-            heading: Quintal
-            icon: "mdi:tree"
-          - type: tile
-            entity: light.quintal_channel_2_switch
-            name: Luz quintal
-            icon: "mdi:outdoor-lamp"
-            tap_action:
-              action: toggle
-          - type: tile
-            entity: light.quintal_luz_lavanderia
-            name: Luz lavanderia
-            icon: "mdi:washing-machine"
-            tap_action:
-              action: toggle
+          - type: vertical-stack
+            cards:
+              - type: heading
+                heading: Sala
+                icon: "mdi:sofa"
+              - type: tile
+                entity: light.living_room_channel_1_switch
+                name: Luz sala
+                icon: "mdi:ceiling-light"
+                tap_action:
+                  action: toggle
+              - type: tile
+                entity: light.living_room_corredor_socket
+                name: Luz corredor
+                icon: "mdi:wall-sconce-flat"
+                tap_action:
+                  action: toggle
+          - type: vertical-stack
+            cards:
+              - type: heading
+                heading: Quarto
+                icon: "mdi:bed"
+              - type: tile
+                entity: light.bedroom_luz_quarto_switch_1
+                name: Luz quarto
+                icon: "mdi:ceiling-light"
+                tap_action:
+                  action: toggle
+          - type: vertical-stack
+            cards:
+              - type: heading
+                heading: Cozinha
+                icon: "mdi:silverware-fork-knife"
+              - type: tile
+                entity: light.kitchen_cozinha_switch_1
+                name: Luz cozinha
+                icon: "mdi:ceiling-light"
+                tap_action:
+                  action: toggle
+          - type: vertical-stack
+            cards:
+              - type: heading
+                heading: Quintal
+                icon: "mdi:tree"
+              - type: tile
+                entity: light.quintal_channel_2_switch
+                name: Luz quintal
+                icon: "mdi:outdoor-lamp"
+                tap_action:
+                  action: toggle
+              - type: tile
+                entity: light.quintal_luz_lavanderia
+                name: Luz lavanderia
+                icon: "mdi:washing-machine"
+                tap_action:
+                  action: toggle
 ```
 
 <details><summary>Versão original sugerida (com "Horário do Bom dia" e "Apagar tudo menos o quarto")</summary>
