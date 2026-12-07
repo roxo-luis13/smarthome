@@ -303,6 +303,21 @@ alinhada ao que está em uso.
 - [ ] Remover entidades `_2` duplicadas do Gemini.
 - [ ] Confirmar que `notify.casa_announce` existe (usado no Bom dia).
 
+## 2026-12-07 — Bom dia passa a esperar movimento na sala
+
+- A12 substituída (Claude no Chrome, ~20:15): roda a partir das 6h45 quando
+  `binary_sensor.living_room_echo_dot_sala_motion` detecta movimento (até as
+  9h), uma vez por dia. YAML no doc 11. Backup da versão anterior: só gatilho
+  fixo 06:45 com as mesmas ações.
+- ⚠️ O sensor de movimento da Echo da sala mudou **uma única vez** em 24 h
+  (06/12 21:15). Se continuar assim, o Bom dia quase nunca vai rodar.
+
+**Pendente:**
+- [ ] Testar o sensor de movimento (passar na frente da Echo e ver o History);
+      conferir a detecção de presença no app Alexa.
+- [ ] Se o sensor não for confiável: voltar ao horário fixo ou criar uma
+      rodada de segurança às 9h.
+
 ## Modelo para próximas entradas
 
 ```

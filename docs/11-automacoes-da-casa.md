@@ -548,12 +548,13 @@ mode: single
 | Automação | Entity ID | Observação |
 |---|---|---|
 | Sistema - Aviso quando o Home Assistant inicia | `automation.sistema_aviso_quando_o_home_assistant_inicia` | do repositório (`homeassistant/automations.yaml`) + aviso no celular |
-| Casa - Bom dia inteligente (Gemini) — A12 | `automation.casa_bom_dia_inteligente_gemini` | **ajustada à mão:** horário **fixo 06:45** (não usa `input_datetime.bom_dia_horario`), **não desliga o ventilador do quarto**, fala no grupo **Casa** (`notify.casa_announce`); versão que espera movimento na sala (abaixo) — proposta em 2026-12-07 |
+| Casa - Bom dia inteligente (Gemini) — A12 | `automation.casa_bom_dia_inteligente_gemini` | **ajustada à mão:** horário **fixo 06:45** (não usa `input_datetime.bom_dia_horario`), **não desliga o ventilador do quarto**, fala no grupo **Casa** (`notify.casa_announce`); **desde 2026-12-07 ~20:15: versão que espera movimento na sala (abaixo)** |
 | Quarto - Apaga a tela 30 s após apagar a luz — A14 | `automation.quarto_apaga_a_tela_30_s_apos_apagar_a_luz` | doc 13 |
 | Quarto - Liga a tela às 11h se estiver claro — A15 | `automation.quarto_liga_a_tela_as_11h_se_estiver_claro` | doc 13; nunca executou (sensor 0 lx) |
 
-**Bom dia esperando movimento na sala** (proposta de 2026-12-07, substitui a
-A12 em uso — mesmas ações dela): dias úteis, a partir das 6h45, roda quando a
+**Bom dia esperando movimento na sala** (**em uso desde 2026-12-07**,
+substituiu a A12 anterior — mesmas ações dela; a anterior só tinha o
+gatilho fixo das 06:45): dias úteis, a partir das 6h45, roda quando a
 Echo da sala detecta movimento (agora ou nos últimos 5 min); se ninguém passar,
 espera o primeiro movimento **até as 9h**. Roda **no máximo uma vez por dia**
 (compara com a última execução). Sem movimento até as 9h, não roda naquele dia.
