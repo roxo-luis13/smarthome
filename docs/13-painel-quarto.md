@@ -81,6 +81,30 @@ e 4 são na placa e no celular.
 > permissão na primeira vez). Num navegador comum, pelo endereço `http://`,
 > o microfone é bloqueado (`window.isSecureContext = false`).
 
+## Trocar de tela deslizando (swipe-navigation)
+
+O HA não troca de tela deslizando por padrão. Usado o complemento da
+comunidade **Home Assistant Swipe Navigation**
+([zanna-37/hass-swipe-navigation](https://github.com/zanna-37/hass-swipe-navigation)),
+grátis, instalado pelo **Marketplace** (o README recomenda o Marketplace para
+HA 2026.11+; versão mais recente vista: v1.16.3, de 2026-11-10). É conteúdo da
+comunidade, sem suporte oficial.
+
+1. *Settings → Marketplace* → busque **Home Assistant Swipe Navigation**
+   (autor zanna-37) → **Install** (tipo *plugin*; o recurso do painel é
+   adicionado sozinho).
+2. Recarregar o app/navegador.
+3. Sem configuração ele já funciona (padrão: `wrap: true` — da última tela
+   volta para a primeira). Para mudar, chave `swipe_nav:` no topo do YAML do
+   painel, ex.:
+   ```yaml
+   swipe_nav:
+     animate: fade
+   views:
+     ...
+   ```
+4. Para remover: *Marketplace* → ⋮ → **Desinstalar**.
+
 ## Palavra de ativação (falar sem tocar)
 
 O app do HA para Android tem **detecção de palavra de ativação no próprio
