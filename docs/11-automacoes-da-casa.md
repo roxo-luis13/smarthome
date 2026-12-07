@@ -548,9 +548,24 @@ mode: single
 | Automação | Entity ID | Observação |
 |---|---|---|
 | Sistema - Aviso quando o Home Assistant inicia | `automation.sistema_aviso_quando_o_home_assistant_inicia` | do repositório (`homeassistant/automations.yaml`) + aviso no celular |
-| Casa - Bom dia inteligente (Gemini) — A12 | `automation.casa_bom_dia_inteligente_gemini` | **ajustada à mão:** horário **fixo 06:45** (não usa `input_datetime.bom_dia_horario`), **não desliga o ventilador do quarto**, fala no grupo **Casa** (`notify.casa_announce`) |
+| Casa - Bom dia inteligente (Gemini) — A12 | `automation.casa_bom_dia_inteligente_gemini` | **ajustada à mão:** horário **fixo 06:45** (não usa `input_datetime.bom_dia_horario`), **não desliga o ventilador do quarto**, fala no grupo **Casa** (`notify.casa_announce`); **condição de movimento** (abaixo) — proposta em 2026-12-07 |
 | Quarto - Apaga a tela 30 s após apagar a luz — A14 | `automation.quarto_apaga_a_tela_30_s_apos_apagar_a_luz` | doc 13 |
 | Quarto - Liga a tela às 11h se estiver claro — A15 | `automation.quarto_liga_a_tela_as_11h_se_estiver_claro` | doc 13; nunca executou (sensor 0 lx) |
+
+**Condição de movimento do Bom dia** (só roda se a Echo da sala detectou
+movimento nos últimos 5 min): acrescentar em `conditions:` da A12.
+
+```yaml
+  - condition: template
+    value_template: >-
+      {% set m = states.binary_sensor.living_room_echo_dot_sala_motion %}
+      {{ m is not none and (m.state == 'on'
+         or (m.state == 'off' and now() - m.last_changed < timedelta(minutes=5))) }}
+```
+
+`on` = movimento agora; `off` com mudança há menos de 5 min = o movimento
+terminou há pouco. Estado `unavailable` não conta. Exige a **detecção de
+presença** da Echo ligada no app Alexa; confira em *History* se o sensor muda.
 
 Nenhum script criado no HA (o "Boa noite" usado é a **rotina da Alexa**,
 `button.alexa_boa_noite`). Cenas existentes (vindas de integrações):
