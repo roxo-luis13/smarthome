@@ -68,15 +68,15 @@ e 4 são na placa e no celular.
 
 ## O que tem no painel
 
-- **Manhã:** relógio, previsão do tempo, agenda (se houver) e horário do Bom dia.
-- **Noite:** botões grandes de **Luz quarto**, **Francisco**, **Boa noite**
-  (pede confirmação) e **IA** (abre o Assist já ouvindo); **Modo dormir**;
-  **Ficou algo ligado** (só aparece se houver algo aceso fora do quarto) e
-  **Apagar tudo menos o quarto** (pede confirmação).
+- **Tela Quarto:** relógio digital; previsão do tempo; botões grandes de
+  **Luz quarto**, **Francisco**, **Boa noite** (pede confirmação) e **IA**
+  (abre o Assist já ouvindo); **Ficou algo ligado** (só aparece se houver
+  algo aceso fora do quarto).
+- **Tela Agenda:** agenda do Google (se disponível) e **Modo dormir**.
 
 > **Botão IA:** dentro do app do HA o microfone funciona (o app pede a
 > permissão na primeira vez). Num navegador comum, pelo endereço `http://`,
-> o microfone costuma ser bloqueado.
+> o microfone é bloqueado (`window.isSecureContext = false`).
 
 ## Palavra de ativação (falar sem tocar)
 
@@ -106,34 +106,24 @@ Fontes: [Assist on Android](https://www.home-assistant.io/docs/assist/android),
 
 ## YAML do painel
 
+Versão **em uso** (lida do HA em 2026-12-06, depois dos ajustes feitos à mão):
+duas telas — **Quarto** e **Agenda**.
+
 ```yaml
 views:
   - title: Quarto
     path: quarto
-    icon: mdi:bed
+    icon: "mdi:bed"
     cards:
-      # ---------- Manhã ----------
       - type: clock
+        clock_style: digital
+        clock_size: medium
+        show_seconds: false
+        no_background: false
+        face_style: markers
       - type: weather-forecast
         entity: weather.home
         forecast_type: daily
-      - type: conditional
-        conditions:
-          - condition: state
-            entity: calendar.google
-            state_not: unavailable
-        card:
-          type: calendar
-          title: Agenda
-          initial_view: listWeek
-          entities:
-            - calendar.google
-      - type: entities
-        title: Bom dia
-        entities:
-          - entity: input_datetime.bom_dia_horario
-            name: Horário do Bom dia
-      # ---------- Noite ----------
       - type: grid
         columns: 2
         square: false
@@ -141,9 +131,9 @@ views:
           - type: button
             entity: light.bedroom_luz_quarto_switch_1
             name: Luz quarto
-            icon: mdi:ceiling-light
+            icon: "mdi:ceiling-light"
             show_state: true
-            icon_height: 64px
+            icon_height: "64px"
             tap_action:
               action: toggle
             hold_action:
@@ -151,9 +141,9 @@ views:
           - type: button
             entity: switch.bedroom_ventilador_quarto_socket
             name: Francisco
-            icon: mdi:fan
+            icon: "mdi:fan"
             show_state: true
-            icon_height: 64px
+            icon_height: "64px"
             tap_action:
               action: toggle
             hold_action:
@@ -161,9 +151,9 @@ views:
           - type: button
             entity: button.alexa_boa_noite
             name: Boa noite
-            icon: mdi:weather-night
+            icon: "mdi:weather-night"
             show_state: false
-            icon_height: 64px
+            icon_height: "64px"
             tap_action:
               action: perform-action
               perform_action: button.press
@@ -173,17 +163,12 @@ views:
                 text: "Iniciar a rotina Boa noite?"
           - type: button
             name: IA
-            icon: mdi:microphone-message
+            icon: "mdi:microphone-message"
             show_state: false
-            icon_height: 64px
+            icon_height: "64px"
             tap_action:
               action: assist
               start_listening: true
-      - type: tile
-        entity: input_boolean.modo_dormir
-        name: Modo dormir
-        tap_action:
-          action: toggle
       - type: entity-filter
         state_filter:
           - "on"
@@ -204,24 +189,67 @@ views:
             name: Luz quintal
           - entity: switch.living_room_ventilador_sala_socket
             name: Ventilador sala
-      - type: button
-        name: Apagar tudo menos o quarto
-        icon: mdi:home-lightbulb-outline
-        show_state: false
+    background:
+      opacity: 60
+      alignment: center
+      size: cover
+      repeat: repeat
+      attachment: fixed
+  - title: Agenda
+    path: agenda
+    icon: "mdi:calendar-month"
+    type: sidebar
+    cards:
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: calendar.google
+            state_not: unavailable
+        card:
+          type: calendar
+          title: Agenda
+          initial_view: listWeek
+          entities:
+            - calendar.google
+      - type: tile
+        entity: input_boolean.modo_dormir
+        name: Modo dormir
         tap_action:
-          action: perform-action
-          perform_action: homeassistant.turn_off
-          target:
-            entity_id:
-              - light.living_room_channel_1_switch
-              - light.living_room_corredor_socket
-              - light.kitchen_cozinha_switch_1
-              - light.quintal_luz_lavanderia
-              - light.quintal_channel_2_switch
-              - switch.living_room_ventilador_sala_socket
-          confirmation:
-            text: "Apagar todas as luzes e o ventilador da sala (menos o quarto)?"
+          action: toggle
+        view_layout:
+          position: sidebar
 ```
+
+<details><summary>Versão original sugerida (com "Horário do Bom dia" e "Apagar tudo menos o quarto")</summary>
+
+Os cards removidos à mão, caso queira recolocar:
+
+```yaml
+- type: entities
+  title: Bom dia
+  entities:
+    - entity: input_datetime.bom_dia_horario
+      name: Horário do Bom dia
+- type: button
+  name: Apagar tudo menos o quarto
+  icon: mdi:home-lightbulb-outline
+  show_state: false
+  tap_action:
+    action: perform-action
+    perform_action: homeassistant.turn_off
+    target:
+      entity_id:
+        - light.living_room_channel_1_switch
+        - light.living_room_corredor_socket
+        - light.kitchen_cozinha_switch_1
+        - light.quintal_luz_lavanderia
+        - light.quintal_channel_2_switch
+        - switch.living_room_ventilador_sala_socket
+    confirmation:
+      text: "Apagar todas as luzes e o ventilador da sala (menos o quarto)?"
+```
+
+</details>
 
 ## Automações da tela
 
@@ -289,4 +317,6 @@ mode: single
 - [x] Comandos de tela conferidos na documentação do app
 - [x] A14/A15 criadas com os IDs reais
 - [x] Painel criado; horário do Bom dia em 06:30
-- [ ] Testar A14 (apagar a luz do quarto → tela apaga em ~30 s)
+- [x] A14 executou (2026-12-06 20:50, horário local)
+- [ ] A15 nunca executou: sensor de luz marcando 0 lx — fazer o teste da lanterna e calibrar
+- [ ] ⚠️ A33 aparecia **descarregando, sem carregador** (85%) em 2026-12-06 — conferir cabo/tomada

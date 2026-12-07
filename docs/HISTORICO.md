@@ -277,6 +277,32 @@ suporta a placa → continua Home Assistant Container.
       adicionar **LG webOS TV**.
 - [ ] Hub USB-C com PD + Ethernet; depois HD de 500 GB (ext4, `/mnt/hd`).
 
+## 2026-12-07 — Retrato do HA após ajustes manuais
+
+Relatório só de leitura (Claude no Chrome, 2026-12-06 ~21:15). Documentação
+alinhada ao que está em uso.
+
+- **Painel quarto:** duas telas (Quarto e Agenda); saíram "Horário do Bom
+  dia" e "Apagar tudo menos o quarto" (YAML em uso no doc 13).
+- **Automações em uso (4):** aviso ao iniciar; Bom dia inteligente (A12,
+  ajustada: 06:45 fixo, sem desligar ventilador, grupo Casa); A14 e A15 da
+  tela. Nenhum script.
+- **Ajudantes:** irrigação (automática off, 00:00, 1 min), modo férias/dormir,
+  Bom dia - horário (06:30, não usado pela A12).
+- **Assist "Casa"** (Gemini) preferido; 27 entidades expostas (sem irrigação).
+- **Integrações (23):** inclui alexa_devices, tuya, lg_thinq, Google Gemini
+  (com entidades `_2` duplicadas), Google Translate TTS, Remote Calendar
+  (Google), Met, Marketplace, MCP server, go2rtc, mobile_app (A33 e iPhone),
+  switch_as_x (5). Bluetooth em *setup_retry* (Resource Not Ready).
+
+**Pendente:**
+- [ ] ⚠️ A33 descarregando sem carregador — conferir cabo/tomada.
+- [ ] Sensor de luz do A33 em 0 lx — teste da lanterna; calibrar A15.
+- [ ] Decidir: Bom dia no horário fixo (06:45) ou pelo ajudante do painel.
+- [ ] Decidir: tirar da exposição à IA cenas, "do not disturb" e media players.
+- [ ] Remover entidades `_2` duplicadas do Gemini.
+- [ ] Confirmar que `notify.casa_announce` existe (usado no Bom dia).
+
 ## Modelo para próximas entradas
 
 ```

@@ -543,18 +543,32 @@ mode: single
 
 ## Status nesta casa
 
-Registrar aqui quais automações foram criadas e ajustes feitos:
+**Em uso no HA (lido em 2026-12-06):**
+
+| Automação | Entity ID | Observação |
+|---|---|---|
+| Sistema - Aviso quando o Home Assistant inicia | `automation.sistema_aviso_quando_o_home_assistant_inicia` | do repositório (`homeassistant/automations.yaml`) + aviso no celular |
+| Casa - Bom dia inteligente (Gemini) — A12 | `automation.casa_bom_dia_inteligente_gemini` | **ajustada à mão:** horário **fixo 06:45** (não usa `input_datetime.bom_dia_horario`), **não desliga o ventilador do quarto**, fala no grupo **Casa** (`notify.casa_announce`) |
+| Quarto - Apaga a tela 30 s após apagar a luz — A14 | `automation.quarto_apaga_a_tela_30_s_apos_apagar_a_luz` | doc 13 |
+| Quarto - Liga a tela às 11h se estiver claro — A15 | `automation.quarto_liga_a_tela_as_11h_se_estiver_claro` | doc 13; nunca executou (sensor 0 lx) |
+
+Nenhum script criado no HA (o "Boa noite" usado é a **rotina da Alexa**,
+`button.alexa_boa_noite`). Cenas existentes (vindas de integrações):
+`scene.1`, `scene.bedroom_ventilador_quarto`, `scene.desligar_entrada`,
+`scene.ligar_entrada`.
+
+Modelos deste documento ainda não criados:
 
 - [ ] A1 Quintal pôr do sol / 23h
 - [ ] A2 Lavanderia/corredor esquecidas
 - [ ] A3 Quintal acesa de dia
 - [ ] S1 Script Boa noite
 - [ ] A4 Interruptor livre → Boa noite
-- [ ] A5 Bom dia (ou A12)
+- [ ] A5 Bom dia (não necessária: A12 em uso)
 - [ ] A6 Ventilador quarto às 5h
 - [ ] A7 Modo cinema *(testar a entidade da TV)*
 - [ ] A8 Irrigação programada
 - [ ] A9 Irrigação limite 60 min
 - [ ] A10 Aparelho offline
 - [ ] A11 Modo férias
-- [ ] A12 Bom dia inteligente (Gemini) — substitui a A5
+- [x] A12 Bom dia inteligente (Gemini) — criada, com ajustes (ver tabela)
