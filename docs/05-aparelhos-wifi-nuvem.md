@@ -162,6 +162,14 @@ zephyr); **Prefer handling commands locally** ligado. Expostos: as 6 luzes, os 2
 ventiladores, `input_boolean.modo_dormir`, `weather.home` (irrigação e canal 3
 **não**). Apelidos: "Francisco"/"ventilador do quarto", "luz da sala" etc.
 
+- **2026-12-07 (velocidade):** TTS trocado para **Google Translate**
+  (`tts.google_translate_en_com`, pt-br); conversa do Gemini com *Recommended
+  model settings* desligado e **Thinking level: Minimal** (modelo
+  gemini-3.1-flash-lite). Medição antes: voz→texto 3,6–5,2 s (inclui o tempo
+  falando + detecção do fim da fala), Gemini 2–5 s; "Acende luz quarto" **não**
+  foi resolvido localmente (nomes como "Luz quarto Switch 1" e áreas em inglês
+  — Living Room, Bedroom, Kitchen — atrapalham o reconhecimento local em
+  português).
 - O HA em Docker **não tem** voz→texto próprio: sem o Gemini (ou Nabu Casa), o
   Assist não entende voz.
 - **Microfone só funciona no app do HA** (ou com HTTPS). Pelo navegador em

@@ -318,6 +318,19 @@ alinhada ao que está em uso.
 - [ ] Se o sensor não for confiável: voltar ao horário fixo ou criar uma
       rodada de segurança às 9h.
 
+## 2026-12-07 — Assist mais rápido
+
+- TTS do assistente "Casa": Google AI TTS → **Google Translate** (pt-br).
+- Gemini (conversa): Thinking level **Minimal**.
+- Medido: maior tempo é voz→texto (3,6–5,2 s, inclui a fala); comandos de luz
+  iam para o Gemini (2–5 s) em vez de serem resolvidos localmente.
+
+**Pendente:**
+- [ ] Nomes das luzes ("Luz quarto Switch 1", "Channel 1 Switch") e áreas em
+      português/apelidos (Sala, Quarto, Cozinha, Quintal) para os comandos
+      saírem locais (~0,1 s).
+- [ ] Medir de novo por voz depois dos ajustes.
+
 ## Modelo para próximas entradas
 
 ```
