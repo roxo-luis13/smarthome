@@ -28,6 +28,7 @@ não desbloqueia a tela de bloqueio (por isso o celular fica sem bloqueio).
 | Luz quarto | `light.bedroom_luz_quarto_switch_1` | ✅ |
 | Francisco (ventilador do quarto) | `switch.bedroom_ventilador_quarto_socket` | ✅ |
 | Rotina Boa noite (rotina da Alexa) | `button.alexa_boa_noite` | ✅ renomeado |
+| Boa noite do HA (S1 do doc 11) | `script.boa_noite` | proposta 2026-12-08: botão do painel passa a rodar este script |
 | Modo dormir | `input_boolean.modo_dormir` | ✅ |
 | Horário do Bom dia | `input_datetime.bom_dia_horario` | ✅ (package `rotina_manha.yaml`) |
 | Previsão | `weather.home` | ✅ |

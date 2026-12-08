@@ -132,42 +132,83 @@ mode: single
 
 ## Rotinas
 
-### S1. Script "Boa noite"
+### S1. Script "Boa noite" (versão da casa, 2026-12-08)
 
-Apaga tudo, desliga o ventilador da sala, deixa o ventilador do quarto ligado,
-liga o modo dormir e a Alexa da sala confirma. (Desligar a TV: **testar** —
-ver nota da TV; se não funcionar, o resto do script continua.)
+Igual à rotina da Alexa: **fala a frase → desliga a TV → espera 5 min →
+apaga tudo menos o quarto** (luzes da sala, corredor, cozinha, quintal e
+lavanderia + ventilador da sala). Não mexe na luz do quarto, no Francisco nem
+na irrigação. `mode: restart`: dizer "boa noite" de novo recomeça a contagem.
+
+- A frase sai no grupo **Casa** (`notify.casa_announce`), a não ser que o
+  pedido tenha vindo por voz (A16), quando o próprio assistente responde.
+- Desligar a TV usa a entidade da **Alexa da TV** — testar; se não desligar,
+  o resto do script continua.
+- Entity ID esperado: `script.boa_noite` (confira ao salvar).
 
 ```yaml
 alias: "Boa noite"
+description: "Fala a frase, desliga a TV e, 5 min depois, apaga tudo menos o quarto."
 icon: mdi:weather-night
+mode: restart
+fields:
+  anunciar:
+    name: Anunciar nas Echo
+    description: "Fala a frase no grupo Casa (desligado quando o pedido veio por voz, porque o próprio assistente responde)."
+    default: true
+    selector:
+      boolean: {}
 sequence:
+  - if:
+      - condition: template
+        value_template: "{{ anunciar | default(true) }}"
+    then:
+      - action: notify.send_message
+        target:
+          entity_id: notify.casa_announce
+        data:
+          message: "Boa noite! Vou desligar a TV e apagar a casa em 5 minutos."
+        continue_on_error: true
+  - delay:
+      seconds: 5
+  - action: media_player.turn_off
+    target:
+      entity_id: media_player.living_room_luis_s_lg_webos_2023_tv
+    continue_on_error: true
+  - delay:
+      minutes: 5
   - action: homeassistant.turn_off
     target:
       entity_id:
         - light.living_room_channel_1_switch
         - light.living_room_corredor_socket
         - light.kitchen_cozinha_switch_1
-        - light.quintal_luz_lavanderia
         - light.quintal_channel_2_switch
-        - light.bedroom_luz_quarto_switch_1
+        - light.quintal_luz_lavanderia
         - switch.living_room_ventilador_sala_socket
-  - action: media_player.turn_off
+```
+
+### A16. "Boa noite" por voz no assistente do HA
+
+Frases: "boa noite", "inicia a rotina de boa noite" (e variações). O
+assistente responde a frase e roda o S1 sem anunciar nas Echo. Frases de uma
+automação de conversa têm prioridade sobre os comandos padrão do HA.
+
+```yaml
+alias: "Voz - Boa noite"
+description: "Ao dizer 'boa noite' para o assistente: responde a frase e roda o script Boa noite."
+triggers:
+  - trigger: conversation
+    command:
+      - "boa noite"
+      - "[inicia | iniciar | começa | começar] [a] rotina [de] boa noite"
+actions:
+  - action: script.turn_on
     target:
-      entity_id: media_player.living_room_luis_s_lg_webos_2023_tv
-    continue_on_error: true
-  - action: switch.turn_on
-    target:
-      entity_id: switch.bedroom_ventilador_quarto_socket
-  - action: input_boolean.turn_on
-    target:
-      entity_id: input_boolean.modo_dormir
-  - action: notify.send_message
-    target:
-      entity_id: notify.living_room_echo_dot_sala_announce
+      entity_id: script.boa_noite
     data:
-      message: "Boa noite! A casa está apagada."
-    continue_on_error: true
+      variables:
+        anunciar: false
+  - set_conversation_response: "Boa noite! Vou desligar a TV e apagar a casa em 5 minutos."
 mode: single
 ```
 
@@ -665,7 +706,8 @@ Modelos deste documento ainda não criados:
 - [ ] A1 Quintal pôr do sol / 23h
 - [ ] A2 Lavanderia/corredor esquecidas
 - [ ] A3 Quintal acesa de dia
-- [ ] S1 Script Boa noite
+- [ ] S1 Script Boa noite (versão 2026-12-08: frase → TV → 5 min → apaga tudo menos o quarto)
+- [ ] A16 "Boa noite" por voz
 - [ ] A4 Interruptor livre → Boa noite
 - [ ] A5 Bom dia (não necessária: A12 em uso)
 - [ ] A6 Ventilador quarto às 5h

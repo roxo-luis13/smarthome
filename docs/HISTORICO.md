@@ -331,6 +331,13 @@ alinhada ao que está em uso.
       saírem locais (~0,1 s).
 - [ ] Medir de novo por voz depois dos ajustes.
 
+## 2026-12-08 — Boa noite do Home Assistant
+
+- Novo S1 (doc 11): frase → desliga a TV → 5 min → apaga tudo menos o quarto.
+- A16: "boa noite" por voz no assistente do HA roda o S1.
+- Botão Boa noite do painel do quarto passa a rodar `script.boa_noite`
+  (a rotina da Alexa continua existindo).
+
 ## Modelo para próximas entradas
 
 ```
